@@ -23,7 +23,7 @@ const scenes = [
   ]},
   { title: 'Dibawa ke dalam gelap', eyebrow: 'JALAN MENUJU FASILITAS', caption: 'AETHELGARD · LORONG DALAM', color: 'linear-gradient(180deg,#171a21 0%,#26262d 45%,#494047 100%)', lines: [
     ['NARASI','Lucien kecil bahkan tidak sempat bersuara. Dua pasang tangan berlapis sarung tangan besi segera menariknya keluar, memisahkan dirinya dari kehangatan rumah untuk selama-lamanya.'],
-    ['NARASI','Di sepanjang lorong kota yang gelap, ia mendengar gema tangisan anak-anak lain yang juga dibawa menuju bangunan tanpa jendela itu.']
+    ['NARASI','Di sepanjang lorong kota yang gelap, ia mendengar gema tangisan anak-anak lain yang juga dibawa menuju bangunan itu.']
   ]},
   { title: 'Subjek terakhir', eyebrow: 'PROJECT THE SAVIOR · BERTAHUN-TAHUN KEMUDIAN', caption: 'FASILITAS BAWAH TANAH · LABORATORIUM', color: 'linear-gradient(180deg,#172129 0%,#35414a 55%,#829091 100%)', lines: [
     ['NARASI','Waktu di dalam laboratorium tidak memiliki arti. Tidak ada siang atau malam, hanya cahaya lampu putih yang menyilaukan dan suara mesin yang berdengung tanpa henti.'],
