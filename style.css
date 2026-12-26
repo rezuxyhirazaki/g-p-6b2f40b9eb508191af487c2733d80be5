@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root{font-family:Manrope,sans-serif;color:#f2efe7;background:#000;font-synthesis:none;text-rendering:optimizeLegibility;--gold:#d1ad76}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+body{cursor:pointer;user-select:none}
+.novel{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;background:#000;isolation:isolate}
+.scene-art{position:absolute;inset:-10px;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(2px);transform:scale(1.025);transition:opacity 1.2s ease,filter 1.2s ease,background-image .5s}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#05060b3b 0%,transparent 34%,#05060b15 55%,#05060be8 100%),radial-gradient(ellipse at center,transparent 38%,#08091066 100%);pointer-events:none}
+.fog{position:absolute;inset:30% -20% 0;opacity:.37;pointer-events:none;background:radial-gradient(ellipse at 15% 74%,#bbc5d13b 0 7%,transparent 31%),radial-gradient(ellipse at 63% 89%,#d4d6df2b 0 10%,transparent 35%),radial-gradient(ellipse at 88% 58%,#c9c8d32c 0 8%,transparent 32%);filter:blur(24px);animation:fog-drift 18s ease-in-out infinite alternate}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ember{position:absolute;bottom:-12px;width:3px;height:3px;border-radius:50%;background:#ffb867;box-shadow:0 0 8px 2px #f2793a99;opacity:0;animation:ember-rise var(--duration) linear var(--delay) infinite}
+.dialogue{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(26px,5vh,60px) clamp(22px,9vw,150px) clamp(24px,5vh,54px);min-height:225px;background:linear-gradient(180deg,transparent,#08090edb 22%,#08090ef2 100%);transition:opacity .45s ease}
+.speaker{max-width:1050px;margin:0 auto 9px;color:var(--gold);font:500 10px 'DM Mono',monospace;letter-spacing:.19em;text-transform:uppercase}
+.dialogue-text{max-width:1050px;min-height:58px;margin:0 auto;color:#f4f0e8;font:500 clamp(20px,2.4vw,30px)/1.48 'Cormorant Garamond',serif;text-shadow:0 2px 14px #0009}
+.dialogue.centered .speaker{text-align:center}.dialogue.centered .dialogue-text{text-align:center}
+.continue-hint{max-width:1050px;margin:18px auto 0;color:#d1c9bb9c;font:9px 'DM Mono',monospace;letter-spacing:.13em;text-align:right;animation:hint-breathe 2.4s ease-in-out infinite}.continue-hint span{font-size:15px;color:#d3b17a;margin-left:9px}
+.opening-fade{position:absolute;z-index:10;inset:0;background:#000;pointer-events:none;animation:opening-reveal 2.8s ease-out forwards}
+.transition-fade{position:absolute;z-index:12;inset:0;background:#000;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s ease}
+.transition-fade.active{opacity:1;visibility:visible}
+.scene-art.facility-zoom{transform-origin:50% 36%;animation:facility-pullback 8s cubic-bezier(.16,.62,.26,1) forwards}
+.ending-text{position:absolute;z-index:5;inset:0;display:none;align-items:center;justify-content:center;padding:34px 9%;background:#000;color:#f3eee4;text-align:center;font:italic clamp(30px,5vw,62px)/1.35 'Cormorant Garamond',serif;letter-spacing:.015em}
+.ending-text.active{display:flex}
+.cutscene-letter{display:inline-block;opacity:0;animation:letter-appear 180ms ease-out calc(300ms + var(--letter-index)*55ms) forwards}
+.novel.ending .dialogue{display:none}
+@keyframes opening-reveal{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes facility-pullback{from{transform:scale(1.28)}to{transform:scale(1.025)}}
+@keyframes fog-drift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+@keyframes ember-rise{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}12%{opacity:.8}75%{opacity:.55}100%{transform:translate3d(var(--drift),-105vh,0) scale(1.25);opacity:0}}
+@keyframes hint-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes letter-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.scene-art{background-position:56% center;filter:blur(1.5px);transform:scale(1.04)}.dialogue{padding:28px 23px 25px;min-height:215px}.dialogue-text{font-size:22px}.continue-hint{font-size:8px;letter-spacing:.08em}.ending-text{padding:25px 8%;font-size:clamp(28px,8vw,42px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.cutscene-letter{opacity:1}}
