@@ -1411,199 +1411,253 @@ body {
 }
 
 /* ============================================================
-   TEMA TOMBOL — 4 gaya ukiran berbeda (Obsidian/Crimson/Frost/Jade)
+   TEMA TOMBOL — 4 panel berukir berbeda (Obsidian/Crimson/Frost/Jade)
    ============================================================ */
 
+/* ---- Variabel dasar tiap tema ---- */
 #novel,
 #novel[data-theme="obsidian"] {
-  --t-bg1: #0d0b08;
-  --t-bg2: #1c160e;
-  --t-bg3: #2a2013;
+  --t-bg1: #0b0906;
+  --t-bg2: #1a140d;
+  --t-bg3: #2b2013;
   --t-frame: #c8923a;
-  --t-frame-dim: #7a5a22;
+  --t-frame2: #7a5a22;
   --t-gem: #ff9a2e;
   --t-gem2: #ffe08a;
   --t-text: #f6e7c8;
   --t-text-dim: #b39a6f;
   --t-glow: rgba(255, 150, 40, 0.55);
-  --t-radius: 4px;
   --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
-  --t-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M2 12 L10 4 L18 12 L10 20 Z' fill='%23ff9a2e'/%3E%3Cpath d='M22 12 H40' stroke='%23c8923a' stroke-width='1.5'/%3E%3Cpath d='M46 12 L52 6 L58 12 L52 18 Z' fill='%23ffe08a'/%3E%3C/svg%3E");
+  --t-r: 6px;
 }
 
 #novel[data-theme="crimson"] {
-  --t-bg1: #210607;
-  --t-bg2: #48100f;
-  --t-bg3: #6a1716;
+  --t-bg1: #1e0506;
+  --t-bg2: #4a0f0e;
+  --t-bg3: #6d1817;
   --t-frame: #d9b45c;
-  --t-frame-dim: #7d5a20;
+  --t-frame2: #7d5a20;
   --t-gem: #ff3b2a;
   --t-gem2: #ffd0a8;
   --t-text: #ffece0;
   --t-text-dim: #d7a78c;
   --t-glow: rgba(255, 60, 40, 0.55);
-  --t-radius: 6px;
   --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
-  --t-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M4 12 C12 4 20 4 28 12 C20 20 12 20 4 12 Z' fill='%23ff3b2a'/%3E%3Cpath d='M32 12 C40 4 48 4 56 12 C48 20 40 20 32 12 Z' fill='%23ffd0a8'/%3E%3Ccircle cx='18' cy='12' r='2.5' fill='%23ffe9d6'/%3E%3Ccircle cx='42' cy='12' r='2.5' fill='%23ffe9d6'/%3E%3C/svg%3E");
+  --t-r: 14px;
 }
 
 #novel[data-theme="frost"] {
-  --t-bg1: #06131e;
-  --t-bg2: #0e2f47;
+  --t-bg1: #05121c;
+  --t-bg2: #0d2d44;
   --t-bg3: #164a6b;
-  --t-frame: #8fd4ff;
-  --t-frame-dim: #3f7ea3;
+  --t-frame: #9bdcff;
+  --t-frame2: #3f7ea3;
   --t-gem: #6fe3ff;
   --t-gem2: #e6fbff;
   --t-text: #e2f7ff;
   --t-text-dim: #93c2d8;
   --t-glow: rgba(90, 210, 255, 0.6);
-  --t-radius: 8px;
   --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
-  --t-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M6 12 L14 5 L22 12 L14 19 Z' fill='%236fe3ff'/%3E%3Cpath d='M38 12 L46 5 L54 12 L46 19 Z' fill='%23e6fbff'/%3E%3Cpath d='M22 12 H38' stroke='%238fd4ff' stroke-width='1.2' stroke-dasharray='2 2'/%3E%3C/svg%3E");
+  --t-r: 10px;
 }
 
 #novel[data-theme="jade"] {
-  --t-bg1: #f3eddc;
+  --t-bg1: #f4eedf;
   --t-bg2: #e8dfc8;
-  --t-bg3: #d9cdb2;
+  --t-bg3: #d8ccb0;
   --t-frame: #3e9d92;
-  --t-frame-dim: #2a6f68;
+  --t-frame2: #2a6f68;
   --t-gem: #2fb3a0;
   --t-gem2: #f7fff8;
   --t-text: #1f3b38;
   --t-text-dim: #4d6f6b;
   --t-glow: rgba(70, 200, 180, 0.5);
-  --t-radius: 12px;
   --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
-  --t-ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M4 14 C10 6 18 6 24 14 C18 18 10 18 4 14 Z' fill='%233e9d92'/%3E%3Cpath d='M36 10 C42 4 50 4 56 10 C50 16 42 16 36 10 Z' fill='%232fb3a0'/%3E%3Cpath d='M24 14 C30 10 34 10 36 10' stroke='%232a6f68' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  --t-r: 18px;
 }
 
-/* ---------- TOMBOL NAV: tetap kecil & di posisi title screen ---------- */
+/* ============================================================
+   TOMBOL NAV UTAMA — panel berukir (ukuran normal, tidak nabrak)
+   ============================================================ */
+
 .home-nav-item {
   position: relative;
-  display: block;
-  width: max-content;
-  min-width: 190px;
-  padding: 7px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 42px;
+  padding: 0 18px;
   margin: 0;
-  border: 0;
-  background: transparent;
+  border: 2px solid var(--t-frame);
+  border-radius: var(--t-r);
+  background:
+    radial-gradient(120% 100% at 100% 100%, var(--t-glow), transparent 52%),
+    linear-gradient(
+      180deg,
+      var(--t-bg3) 0%,
+      var(--t-bg2) 45%,
+      var(--t-bg1) 100%
+    );
   color: var(--t-text);
-  text-align: left;
-  font: 500 15px / 1.25 var(--t-font);
-  letter-spacing: 0.12em;
+  font: 600 12px var(--t-font);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  text-shadow: 0 2px 12px #000;
+  text-align: center;
+  text-shadow: 0 2px 6px #000;
   cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame2),
+    inset 0 2px 8px rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.75);
   transition:
-    color 0.25s ease,
-    text-shadow 0.25s ease,
-    padding 0.25s ease;
+    transform 0.18s ease,
+    filter 0.2s ease,
+    box-shadow 0.25s ease;
+  overflow: hidden;
 }
 
-/* garis bawah seperti aslinya */
-.home-nav-item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 2px;
-  width: 0;
-  height: 1px;
-  background: var(--t-frame);
-  box-shadow: 0 0 8px var(--t-glow);
-  transition: width 0.25s ease;
-}
-
-/* ornamen ukir di kanan teks (beda bentuk tiap tema) */
+/* Ornamen sudut — bentuk SVG beda per tema */
 .home-nav-item::before {
   content: "";
   position: absolute;
-  right: -62px;
-  top: 50%;
-  width: 52px;
-  height: 20px;
-  transform: translateY(-50%);
-  background: var(--t-ornament) center / contain no-repeat;
-  opacity: 0.55;
+  inset: 0;
+  background:
+    var(--corner-svg) left top / 24px 24px no-repeat,
+    var(--corner-svg) right top / 24px 24px no-repeat,
+    var(--corner-svg) left bottom / 24px 24px no-repeat,
+    var(--corner-svg) right bottom / 24px 24px no-repeat;
   pointer-events: none;
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+  opacity: 0.9;
+}
+
+/* Permata tengah (di depan teks) */
+.home-nav-item::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, var(--t-gem2), var(--t-gem));
+  border: 1px solid var(--t-frame);
+  box-shadow:
+    0 0 8px var(--t-glow),
+    inset 0 0 3px #fff;
+  pointer-events: none;
 }
 
 .home-nav-item:hover,
-.home-nav-item.active {
-  color: #fff;
-  text-shadow:
-    0 0 14px var(--t-glow),
-    0 2px 12px #000;
-}
-.home-nav-item:hover::after,
-.home-nav-item.active::after {
-  width: 100%;
-}
-.home-nav-item:hover::before,
-.home-nav-item.active::before {
-  opacity: 1;
-  transform: translateY(-50%) scale(1.08);
+.home-nav-item:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 14px var(--t-glow),
+    0 0 0 1px var(--t-frame),
+    0 0 18px var(--t-glow),
+    0 6px 18px rgba(0, 0, 0, 0.8);
+  outline: none;
 }
 
-.home-nav-item:focus-visible {
-  outline: 1px solid var(--t-frame);
-  outline-offset: 5px;
+.home-nav-item.active {
+  border-color: var(--t-gem);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 20px var(--t-glow),
+    0 0 0 1px var(--t-gem),
+    0 0 22px var(--t-glow),
+    0 6px 18px rgba(0, 0, 0, 0.8);
 }
 
 .home-nav-item:disabled {
-  opacity: 0.34;
-  cursor: default;
-  text-shadow: none;
-}
-.home-nav-item:disabled::after {
-  display: none;
-}
-.home-nav-item:disabled::before {
-  opacity: 0.2;
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+  transform: none;
 }
 
-/* ---------- CHAPTER CARD: ukiran penuh, tetap rapi ---------- */
+/* ---------- SVG sudut per tema ---------- */
+#novel[data-theme="obsidian"] .home-nav-item {
+  --corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 1h9L1 10z' fill='%23c8923a'/%3E%3Cpath d='M3 3h5L3 8z' fill='%230b0906'/%3E%3C/svg%3E");
+}
+#novel[data-theme="crimson"] .home-nav-item {
+  --corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 1c7 1 11 5 12 12C8 12 4 8 3 3z' fill='%23d9b45c'/%3E%3Ccircle cx='5' cy='5' r='1.5' fill='%23ffd0a8'/%3E%3C/svg%3E");
+}
+#novel[data-theme="frost"] .home-nav-item {
+  --corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 2l6 2-2 6-6-2z' fill='%239bdcff'/%3E%3Cpath d='M2 2l4 4' stroke='%236fe3ff' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+#novel[data-theme="jade"] .home-nav-item {
+  --corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 8c3-5 9-5 12 0-3 4-9 4-12 0z' fill='%233e9d92'/%3E%3Cpath d='M2 8c2 2 6 2 12 0' stroke='%23f7fff8' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   CHAPTER CARD & LOAD CARD — sama gayanya
+   ============================================================ */
 .chapter-card {
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 7px 18px;
+  gap: 6px 18px;
   width: 100%;
-  padding: 18px 48px 18px 20px;
+  padding: 16px 48px 16px 22px;
+  margin-bottom: 10px;
   text-align: left;
   cursor: pointer;
   color: var(--t-text);
   font-family: var(--t-font);
-  border: 1px solid var(--t-frame);
-  border-radius: var(--t-radius);
+  border: 2px solid var(--t-frame);
+  border-radius: var(--t-r);
   background:
-    radial-gradient(120% 90% at 100% 100%, var(--t-glow), transparent 46%),
+    radial-gradient(120% 100% at 100% 100%, var(--t-glow), transparent 52%),
     linear-gradient(
       180deg,
       var(--t-bg3) 0%,
-      var(--t-bg2) 42%,
+      var(--t-bg2) 45%,
       var(--t-bg1) 100%
     );
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, 0.55),
     inset 0 0 0 3px var(--t-bg1),
-    inset 0 0 0 4px var(--t-frame-dim),
-    0 5px 16px rgba(0, 0, 0, 0.7);
+    inset 0 0 0 4px var(--t-frame2),
+    0 5px 16px rgba(0, 0, 0, 0.75);
   transition:
-    transform 0.2s,
-    border-color 0.2s,
-    filter 0.2s;
+    transform 0.18s,
+    filter 0.2s,
+    box-shadow 0.25s;
   overflow: hidden;
 }
 
-.chapter-card:hover {
+.chapter-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--corner-svg) left top / 24px 24px no-repeat,
+    var(--corner-svg) right bottom / 24px 24px no-repeat;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.chapter-card:hover:not(.unavailable):not(:disabled) {
   transform: translateX(4px);
-  border-color: var(--t-gem);
-  filter: brightness(1.1);
+  filter: brightness(1.12);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 16px var(--t-glow),
+    0 0 0 1px var(--t-frame),
+    0 0 18px var(--t-glow),
+    0 6px 18px rgba(0, 0, 0, 0.8);
+  outline: none;
 }
 
 .chapter-number {
@@ -1612,7 +1666,7 @@ body {
   font:
     9px "DM Mono",
     monospace;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
   text-shadow: 0 0 8px var(--t-glow);
 }
 .chapter-name {
@@ -1643,7 +1697,7 @@ body {
 
 .chapter-card.unavailable,
 .chapter-card:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: default;
   filter: saturate(0.5);
 }
@@ -1652,7 +1706,9 @@ body {
   filter: none;
 }
 
-/* ---------- THEME PICKER ---------- */
+/* ============================================================
+   THEME PICKER (Settings)
+   ============================================================ */
 .setting-block {
   margin: 22px 0 10px;
 }
@@ -1730,32 +1786,38 @@ body {
   opacity: 0.6;
 }
 .swatch-obsidian {
-  background: linear-gradient(135deg, #0d0b08, #2a2013 55%, #ff9a2e);
+  background: linear-gradient(135deg, #0b0906, #2b2013 55%, #ff9a2e);
 }
 .swatch-crimson {
-  background: linear-gradient(135deg, #210607, #6a1716 55%, #ff3b2a);
+  background: linear-gradient(135deg, #1e0506, #6d1817 55%, #ff3b2a);
 }
 .swatch-frost {
-  background: linear-gradient(135deg, #06131e, #164a6b 55%, #6fe3ff);
+  background: linear-gradient(135deg, #05121c, #164a6b 55%, #6fe3ff);
 }
 .swatch-jade {
-  background: linear-gradient(135deg, #f3eddc, #d9cdb2 55%, #2fb3a0);
+  background: linear-gradient(135deg, #f4eedf, #d8ccb0 55%, #2fb3a0);
 }
 .swatch-name {
   color: #e0dfdb;
 }
 
-/* ---------- RESPONSIVE ---------- */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 700px) {
   .home-nav-item {
-    font-size: 13px;
-    min-width: 165px;
-    padding: 6px 0;
+    width: 190px;
+    height: 38px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
   }
   .home-nav-item::before {
-    right: -46px;
-    width: 38px;
-    height: 16px;
+    background-size: 18px 18px;
+  }
+  .home-nav-item::after {
+    width: 8px;
+    height: 8px;
+    left: 8px;
   }
   .theme-picker {
     grid-template-columns: repeat(2, 1fr);
