@@ -2161,3 +2161,132 @@ body {
     animation: none;
   }
 }
+
+/* ============================================================
+   AURORA 3 WARNA (HIJAU • BIRU • MERAH) DI SEKELILING TOMBOL
+   Tetap ada di semua tema (obsidian/crimson/frost/jade)
+   ============================================================ */
+
+/* 1. Paksa tombol tidak memotong aurora */
+.home-nav-item {
+  position: relative;
+  overflow: visible !important;
+  isolation: isolate;
+}
+
+/* 2. Label tetap di atas aurora */
+.home-nav-item .btn-label {
+  position: relative;
+  z-index: 2;
+}
+
+/* 3. Lapisan aurora utama — melingkar di belakang tombol */
+.home-nav-item .aurora {
+  position: absolute;
+  inset: -12px -20px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+
+  /* 3 pita warna: merah, biru, hijau (persis sketsa) */
+  background: conic-gradient(
+    from 0deg,
+    #ff3b2a 0deg 85deg,
+    transparent 95deg 155deg,
+    #3b82ff 165deg 245deg,
+    transparent 255deg 310deg,
+    #2ee68a 320deg 360deg
+  );
+
+  /* bentuk melengkung seperti lilitan, bukan bulat */
+  clip-path: polygon(
+    2% 55%,
+    10% 36%,
+    26% 22%,
+    45% 16%,
+    64% 20%,
+    82% 34%,
+    97% 50%,
+    84% 66%,
+    63% 79%,
+    42% 83%,
+    23% 76%,
+    9% 65%
+  );
+
+  filter: blur(9px) saturate(1.5);
+  opacity: 0.9;
+  animation: aurora-spin 8s linear infinite;
+}
+
+/* 4. Lapisan aurora tipis di depan (efek lilitan silang) */
+.home-nav-item .aurora::after {
+  content: "";
+  position: absolute;
+  inset: 6px 10px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg 40deg,
+    #2ee68a 50deg 100deg,
+    transparent 110deg 180deg,
+    #ff3b2a 190deg 240deg,
+    transparent 250deg 310deg,
+    #3b82ff 320deg 360deg
+  );
+  clip-path: polygon(
+    0% 50%,
+    16% 30%,
+    38% 20%,
+    60% 26%,
+    82% 42%,
+    100% 52%,
+    80% 70%,
+    55% 80%,
+    30% 74%,
+    10% 62%
+  );
+  filter: blur(5px) saturate(1.8);
+  opacity: 0.65;
+  animation: aurora-spin 12s linear infinite reverse;
+}
+
+/* 5. Animasi putar + napas cahaya */
+@keyframes aurora-spin {
+  0% {
+    rotate: 0deg;
+    filter: blur(9px) saturate(1.5) brightness(1);
+  }
+  50% {
+    filter: blur(9px) saturate(1.9) brightness(1.35);
+  }
+  100% {
+    rotate: 360deg;
+    filter: blur(9px) saturate(1.5) brightness(1);
+  }
+}
+
+/* 6. Hover / active → aurora makin nyala */
+.home-nav-item:hover .aurora,
+.home-nav-item.active .aurora {
+  opacity: 1;
+  filter: blur(11px) saturate(2) brightness(1.35);
+}
+.home-nav-item:hover .aurora::after,
+.home-nav-item.active .aurora::after {
+  opacity: 0.85;
+}
+
+/* 7. Disabled → aurora redup */
+.home-nav-item:disabled .aurora {
+  opacity: 0.3;
+  filter: grayscale(0.6);
+}
+
+/* 8. Matikan animasi kalau user minta reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .home-nav-item .aurora,
+  .home-nav-item .aurora::after {
+    animation: none;
+  }
+}
