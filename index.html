@@ -1,105 +1,304 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <title>Luciens — Visual Novel</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <main class="novel home" id="novel" aria-label="Visual novel: Luciens">
-    <div class="scene-art" id="scene-art" aria-hidden="true"></div>
-    <div class="shade" aria-hidden="true"></div>
-    <div class="fog" aria-hidden="true"></div>
-    <div class="embers" id="embers" aria-hidden="true"></div>
-    <div class="opening-fade" aria-hidden="true"></div>
-    <div class="transition-fade" id="transition-fade" aria-hidden="true"></div>
-    <section class="home-screen" id="home-screen" aria-label="Menu utama">
-      <aside class="home-sidebar">
-        <a class="home-mark" id="home-mark" href="#home" aria-label="Luciens">LUCIENS<span>VISUAL NOVEL</span></a>
-      </aside>
-      <div class="home-content">
-        <div class="home-copy" id="home-copy">
-          <h1>LUCIENS</h1>
-          <p class="home-tagline">Di antara abu dan doa, seorang anak menjadi harga bagi keselamatan.</p>
-        </div>
-        <nav class="home-nav" aria-label="Menu utama">
-          <button class="home-nav-item active" type="button" data-home-action="new">Mulai</button>
-          <button class="home-nav-item" id="continue-button" type="button" data-home-action="continue">Lanjutkan</button>
-          <button class="home-nav-item" type="button" data-home-action="load">Muat</button>
-          <button class="home-nav-item" type="button" data-home-action="gallery">Galeri</button>
-          <button class="home-nav-item" type="button" data-home-action="settings">Pengaturan</button>
-          <button class="home-nav-item" type="button" data-home-action="credits">Lainnya</button>
-        </nav>
-        <div class="chapters-copy" id="chapters-copy" hidden>
-          <p class="home-kicker"><span></span> PILIH BAGIAN CERITA</p>
-          <h2 class="screen-title">MENU</h2>
-          <div class="chapter-list">
-            <button class="chapter-card" id="chapter-prolog-button" type="button">
-              <span class="chapter-number">PROLOG 01</span>
-              <span class="chapter-name">The Price for a Savior</span>
-              <span class="chapter-status" id="prolog-status">BELUM DIMULAI</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Luciens — Visual Novel</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main
+      class="novel home"
+      id="novel"
+      aria-label="Visual novel: Luciens"
+      data-theme="obsidian"
+    >
+      <div class="scene-art" id="scene-art" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="fog" aria-hidden="true"></div>
+      <div class="embers" id="embers" aria-hidden="true"></div>
+      <div class="opening-fade" aria-hidden="true"></div>
+      <div
+        class="transition-fade"
+        id="transition-fade"
+        aria-hidden="true"
+      ></div>
+
+      <section class="home-screen" id="home-screen" aria-label="Menu utama">
+        <aside class="home-sidebar">
+          <a class="home-mark" id="home-mark" href="#home" aria-label="Luciens"
+            >LUCIENS<span>VISUAL NOVEL</span></a
+          >
+        </aside>
+
+        <div class="home-content">
+          <div class="home-copy" id="home-copy">
+            <h1>LUCIENS</h1>
+            <p class="home-tagline">
+              Di antara abu dan doa, seorang anak menjadi harga bagi
+              keselamatan.
+            </p>
+          </div>
+
+          <nav class="home-nav" aria-label="Menu utama">
+            <button
+              class="home-nav-item active"
+              type="button"
+              data-home-action="new"
+            >
+              <span class="nav-label">Mulai</span
+              ><span class="nav-ornament" aria-hidden="true"></span>
+            </button>
+            <button
+              class="home-nav-item"
+              id="continue-button"
+              type="button"
+              data-home-action="continue"
+            >
+              <span class="nav-label">Lanjutkan</span
+              ><span class="nav-ornament" aria-hidden="true"></span>
+            </button>
+            <button class="home-nav-item" type="button" data-home-action="load">
+              <span class="nav-label">Muat</span
+              ><span class="nav-ornament" aria-hidden="true"></span>
+            </button>
+            <button
+              class="home-nav-item"
+              type="button"
+              data-home-action="gallery"
+            >
+              <span class="nav-label">Galeri</span
+              ><span class="nav-ornament" aria-hidden="true"></span>
+            </button>
+            <button
+              class="home-nav-item"
+              type="button"
+              data-home-action="settings"
+            >
+              <span class="nav-label">Pengaturan</span
+              ><span class="nav-ornament" aria-hidden="true"></span>
+            </button>
+            <button
+              class="home-nav-item"
+              type="button"
+              data-home-action="credits"
+            >
+              <span class="nav-label">Lainnya</span
+              ><span class="nav-ornament" aria-hidden="true"></span>
+            </button>
+          </nav>
+
+          <!-- ===== CHAPTERS ===== -->
+          <div class="chapters-copy" id="chapters-copy" hidden>
+            <p class="home-kicker"><span></span> PILIH BAGIAN CERITA</p>
+            <h2 class="screen-title">MENU</h2>
+            <div class="chapter-list">
+              <button
+                class="chapter-card"
+                id="chapter-prolog-button"
+                type="button"
+              >
+                <span class="chapter-number">PROLOG 01</span>
+                <span class="chapter-name">The Price for a Savior</span>
+                <span class="chapter-status" id="prolog-status"
+                  >BELUM DIMULAI</span
+                >
+                <span class="chapter-arrow">↗</span>
+              </button>
+              <div class="chapter-card unavailable" aria-disabled="true">
+                <span class="chapter-number">BAB 01</span>
+                <span class="chapter-name">Belum tersedia</span>
+                <span class="chapter-status">NASKAH DALAM PENGEMBANGAN</span>
+                <span class="chapter-arrow">—</span>
+              </div>
+            </div>
+            <p class="menu-note">
+              Bab yang telah selesai dapat dipilih kembali dari daftar ini.
+            </p>
+          </div>
+
+          <!-- ===== LOAD ===== -->
+          <div class="load-copy" id="load-copy" hidden>
+            <p class="home-kicker"><span></span> DATA TERSIMPAN</p>
+            <h2 class="screen-title">MUAT</h2>
+            <button
+              class="chapter-card load-card"
+              id="load-prolog-button"
+              type="button"
+            >
+              <span class="chapter-number">AUTOSAVE · PROLOG 01</span>
+              <span class="chapter-name" id="autosave-name"
+                >Belum ada progres tersimpan</span
+              >
+              <span class="chapter-status" id="autosave-status">—</span>
               <span class="chapter-arrow">↗</span>
             </button>
-            <div class="chapter-card unavailable" aria-disabled="true">
-              <span class="chapter-number">BAB 01</span>
-              <span class="chapter-name">Belum tersedia</span>
-              <span class="chapter-status">NASKAH DALAM PENGEMBANGAN</span>
-              <span class="chapter-arrow">—</span>
+            <p class="menu-note">
+              Progres terakhir tersimpan otomatis di browser ini.
+            </p>
+          </div>
+
+          <!-- ===== GALLERY ===== -->
+          <div class="gallery-copy" id="gallery-copy" hidden>
+            <p class="home-kicker"><span></span> ILUSTRASI CERITA</p>
+            <h2 class="screen-title">GALERI</h2>
+            <div class="gallery-grid">
+              <figure>
+                <img
+                  src="benteng-aethelgard.png"
+                  alt="Benteng Aethelgard dikepung perang"
+                />
+                <figcaption>AETHELGARD</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="fasilitas-the-savior.png"
+                  alt="Fasilitas Project The Savior"
+                />
+                <figcaption>PROJECT THE SAVIOR</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="malam-pengambilan.png"
+                  alt="Prajurit memasuki rumah keluarga Leonhart"
+                />
+                <figcaption>MALAM PENGAMBILAN</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="konfrontasi-keluarga.png"
+                  alt="Konfrontasi keluarga Leonhart"
+                />
+                <figcaption>KONFRONTASI</figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="komandan-di-ambang-pintu.png"
+                  alt="Komandan berdiri di ambang pintu"
+                />
+                <figcaption>SANG KOMANDAN</figcaption>
+              </figure>
             </div>
           </div>
-          <p class="menu-note">Bab yang telah selesai dapat dipilih kembali dari daftar ini.</p>
-        </div>
-        <div class="load-copy" id="load-copy" hidden>
-          <p class="home-kicker"><span></span> DATA TERSIMPAN</p>
-          <h2 class="screen-title">MUAT</h2>
-          <button class="chapter-card load-card" id="load-prolog-button" type="button">
-            <span class="chapter-number">AUTOSAVE · PROLOG 01</span>
-            <span class="chapter-name" id="autosave-name">Belum ada progres tersimpan</span>
-            <span class="chapter-status" id="autosave-status">—</span>
-            <span class="chapter-arrow">↗</span>
-          </button>
-          <p class="menu-note">Progres terakhir tersimpan otomatis di browser ini.</p>
-        </div>
-        <div class="gallery-copy" id="gallery-copy" hidden>
-          <p class="home-kicker"><span></span> ILUSTRASI CERITA</p>
-          <h2 class="screen-title">GALERI</h2>
-          <div class="gallery-grid">
-            <figure><img src="benteng-aethelgard.png" alt="Benteng Aethelgard dikepung perang"><figcaption>AETHELGARD</figcaption></figure>
-            <figure><img src="fasilitas-the-savior.png" alt="Fasilitas Project The Savior"><figcaption>PROJECT THE SAVIOR</figcaption></figure>
-            <figure><img src="malam-pengambilan.png" alt="Prajurit memasuki rumah keluarga Leonhart"><figcaption>MALAM PENGAMBILAN</figcaption></figure>
-            <figure><img src="konfrontasi-keluarga.png" alt="Konfrontasi keluarga Leonhart"><figcaption>KONFRONTASI</figcaption></figure>
-            <figure><img src="komandan-di-ambang-pintu.png" alt="Komandan berdiri di ambang pintu"><figcaption>SANG KOMANDAN</figcaption></figure>
+
+          <!-- ===== SETTINGS ===== -->
+          <div class="settings-copy" id="settings-copy" hidden>
+            <p class="home-kicker"><span></span> PENGATURAN</p>
+            <h2 class="screen-title">PENGATURAN</h2>
+
+            <label class="setting-row">
+              <span
+                ><strong>Efek atmosfer</strong
+                ><small>Kabut dan bara pada adegan</small></span
+              >
+              <input id="atmosphere-toggle" type="checkbox" checked /><i
+                aria-hidden="true"
+              ></i>
+            </label>
+
+            <div class="setting-block">
+              <div class="setting-block-head">
+                <strong>Tema Tombol</strong>
+                <small>Ganti gaya ornamen menu utama</small>
+              </div>
+              <div
+                class="theme-picker"
+                id="theme-picker"
+                role="radiogroup"
+                aria-label="Pilih tema tombol"
+              >
+                <button
+                  class="theme-swatch"
+                  type="button"
+                  data-theme-choice="obsidian"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <span class="swatch-preview swatch-obsidian"></span>
+                  <span class="swatch-name">Obsidian</span>
+                </button>
+                <button
+                  class="theme-swatch"
+                  type="button"
+                  data-theme-choice="crimson"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="swatch-preview swatch-crimson"></span>
+                  <span class="swatch-name">Crimson</span>
+                </button>
+                <button
+                  class="theme-swatch"
+                  type="button"
+                  data-theme-choice="frost"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="swatch-preview swatch-frost"></span>
+                  <span class="swatch-name">Frost</span>
+                </button>
+                <button
+                  class="theme-swatch"
+                  type="button"
+                  data-theme-choice="jade"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <span class="swatch-preview swatch-jade"></span>
+                  <span class="swatch-name">Jade</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="menu-note">Pengaturan disimpan di browser ini.</p>
+          </div>
+
+          <!-- ===== CREDITS ===== -->
+          <div class="credits-copy" id="credits-copy" hidden>
+            <p class="home-kicker"><span></span> TENTANG PROYEK</p>
+            <h2>LUCIENS</h2>
+            <p class="home-description">
+              Visual novel fantasi gelap. Cerita dan karakter dikembangkan
+              bersama oleh tim proyek.
+            </p>
+          </div>
+
+          <div class="home-index">
+            AETHELGARD <span>·</span> TAHUN TERAKHIR PERANG
           </div>
         </div>
-        <div class="settings-copy" id="settings-copy" hidden>
-          <p class="home-kicker"><span></span> PENGATURAN</p>
-          <h2 class="screen-title">PENGATURAN</h2>
-          <label class="setting-row"><span><strong>Efek atmosfer</strong><small>Kabut dan bara pada adegan</small></span><input id="atmosphere-toggle" type="checkbox" checked><i aria-hidden="true"></i></label>
-          <p class="menu-note">Pengaturan disimpan di browser ini.</p>
+      </section>
+
+      <section
+        class="loading-screen"
+        id="loading-screen"
+        aria-live="polite"
+        aria-label="Memuat prolog"
+      >
+        <div class="loading-mark">TPS</div>
+        <div class="loading-title">LUCIENS</div>
+        <div class="loading-label">
+          MEMUAT PROLOG<span class="loading-dots">...</span>
         </div>
-        <div class="credits-copy" id="credits-copy" hidden>
-          <p class="home-kicker"><span></span> TENTANG PROYEK</p>
-          <h2>LUCIENS</h2>
-          <p class="home-description">Visual novel fantasi gelap. Cerita dan karakter dikembangkan bersama oleh tim proyek.</p>
+        <div class="loading-track"><span></span></div>
+      </section>
+
+      <section
+        class="dialogue"
+        id="dialogue"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="speaker" id="speaker">NARATOR</div>
+        <p class="dialogue-text" id="dialogue-text"></p>
+        <div class="continue-hint" id="continue-hint">
+          KLIK DI MANA SAJA UNTUK MELANJUTKAN <span>⌄</span>
         </div>
-        <div class="home-index">AETHELGARD <span>·</span> TAHUN TERAKHIR PERANG</div>
-      </div>
-    </section>
-    <section class="loading-screen" id="loading-screen" aria-live="polite" aria-label="Memuat prolog">
-      <div class="loading-mark">TPS</div>
-      <div class="loading-title">LUCIENS</div>
-      <div class="loading-label">MEMUAT PROLOG<span class="loading-dots">...</span></div>
-      <div class="loading-track"><span></span></div>
-    </section>
-    <section class="dialogue" id="dialogue" aria-live="polite" aria-atomic="true">
-      <div class="speaker" id="speaker">NARATOR</div>
-      <p class="dialogue-text" id="dialogue-text"></p>
-      <div class="continue-hint" id="continue-hint">KLIK DI MANA SAJA UNTUK MELANJUTKAN <span>⌄</span></div>
-    </section>
-    <div class="ending-text" id="ending-text" aria-live="polite"></div>
-  </main>
-</body>
+      </section>
+
+      <div class="ending-text" id="ending-text" aria-live="polite"></div>
+    </main>
+  </body>
 </html>
