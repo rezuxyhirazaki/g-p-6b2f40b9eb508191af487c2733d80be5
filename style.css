@@ -1462,3 +1462,84 @@ body {
     opacity: 1;
   }
 }
+/* ============================================================
+   OBSIDIAN: tambah aksen bara oranye
+   ============================================================ */
+
+#novel[data-theme="obsidian"] .home-nav-item,
+#novel:not([data-theme]) .home-nav-item {
+  background:
+    /* kilau bara oranye di sudut kanan bawah */
+    radial-gradient(
+      90% 120% at 100% 100%,
+      rgba(255, 154, 46, 0.75) 0%,
+      rgba(255, 120, 20, 0.35) 30%,
+      transparent 60%
+    ),
+    /* gloss tengah */
+    radial-gradient(
+        120% 70% at 50% 20%,
+        rgba(255, 255, 255, 0.35),
+        transparent 60%
+      ),
+    /* metal abu-abu */
+    linear-gradient(180deg, #5a5a60 0%, #3a3a3e 48%, #1a1a1c 100%);
+  border-color: var(--t-frame);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 3px var(--t-frame2),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.5),
+    inset 0 0 22px rgba(255, 154, 46, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* bara oranye di sudut kanan bawah (lapisan tipis) */
+#novel[data-theme="obsidian"] .home-nav-item::after,
+#novel:not([data-theme]) .home-nav-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    70% 90% at 100% 100%,
+    rgba(255, 190, 90, 0.55) 0%,
+    rgba(255, 140, 40, 0.25) 35%,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+/* permata oranye di kiri (menggantikan garis tipis) */
+#novel[data-theme="obsidian"] .home-nav-item::before,
+#novel:not([data-theme]) .home-nav-item::before {
+  top: 50%;
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #ffe08a, #ff9a2e 60%, #c86a10);
+  box-shadow:
+    0 0 0 2px #7a5a22,
+    0 0 10px rgba(255, 154, 46, 0.8),
+    inset 0 0 3px #fff;
+  opacity: 1;
+}
+
+/* hover/active makin nyala */
+#novel[data-theme="obsidian"] .home-nav-item:hover,
+#novel[data-theme="obsidian"] .home-nav-item.active,
+#novel:not([data-theme]) .home-nav-item:hover,
+#novel:not([data-theme]) .home-nav-item.active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 26px rgba(255, 154, 46, 0.55),
+    0 0 24px rgba(255, 154, 46, 0.6),
+    0 6px 16px rgba(0, 0, 0, 0.85);
+}
