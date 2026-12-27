@@ -494,103 +494,107 @@ body {
   display: inline-block;
   padding: 26px 34px;
 }
+/* ---- Aurora: pita ungu-biru melengkung MENGELILINGI logo (tidak berputar) ---- */
+.home-mark-wrap {
+  position: relative;
+  display: inline-block;
+  padding: 26px 34px;
+}
 
-/* ---- Aurora: 3 pita awan melengkung berputar di sekitar logo ---- */
 .home-aurora {
   position: absolute;
-  inset: -20px;
+  inset: -40px -60px;
   z-index: 0;
   pointer-events: none;
+  mix-blend-mode: screen;
   opacity: 0.95;
-  mix-blend-mode: screen;
-  filter: blur(18px) saturate(2);
-  animation: aurora-spin 22s linear infinite;
+}
+
+.home-aurora svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Animasi mengalir pelan (bukan rotate) — translate + scale */
+.home-aurora .pita-a {
   transform-origin: 50% 50%;
-  border-radius: 50%;
+  animation: aurora-flow-a 14s ease-in-out infinite alternate;
 }
 
-.home-aurora .ribbon {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  filter: blur(8px);
+.home-aurora .pita-b {
+  transform-origin: 50% 50%;
+  animation: aurora-flow-b 18s ease-in-out infinite alternate;
 }
 
-.home-aurora .ribbon-green {
-  background:
-    radial-gradient(
-      70% 28% at 50% 40%,
-      rgba(46, 230, 138, 0.95),
-      rgba(46, 230, 138, 0.35) 50%,
-      transparent 75%
-    ),
-    radial-gradient(
-      40% 22% at 30% 70%,
-      rgba(46, 230, 138, 0.85),
-      transparent 70%
-    );
-  animation: ribbon-drift-a 9s ease-in-out infinite alternate;
+.home-aurora .stars {
+  animation: stars-twinkle 4s ease-in-out infinite alternate;
 }
 
-.home-aurora .ribbon-blue {
-  background:
-    radial-gradient(
-      70% 28% at 55% 55%,
-      rgba(59, 130, 255, 0.95),
-      rgba(59, 130, 255, 0.35) 50%,
-      transparent 75%
-    ),
-    radial-gradient(
-      40% 22% at 75% 30%,
-      rgba(59, 130, 255, 0.85),
-      transparent 70%
-    );
-  animation: ribbon-drift-b 11s ease-in-out infinite alternate;
+.home-aurora .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-twinkle 3.2s ease-in-out infinite alternate;
 }
 
-.home-aurora .ribbon-red {
-  background:
-    radial-gradient(
-      70% 28% at 45% 65%,
-      rgba(255, 75, 46, 0.95),
-      rgba(255, 75, 46, 0.35) 50%,
-      transparent 75%
-    ),
-    radial-gradient(
-      40% 22% at 65% 40%,
-      rgba(255, 75, 46, 0.85),
-      transparent 70%
-    );
-  animation: ribbon-drift-c 13s ease-in-out infinite alternate;
+.home-aurora .spark2 {
+  animation-delay: 0.8s;
+}
+.home-aurora .spark3 {
+  animation-delay: 1.6s;
 }
 
+@keyframes aurora-flow-a {
+  0% {
+    transform: translate(-6px, 4px) scale(1.02);
+  }
+  50% {
+    transform: translate(4px, -6px) scale(1.06);
+  }
+  100% {
+    transform: translate(-4px, 6px) scale(1.02);
+  }
+}
+
+@keyframes aurora-flow-b {
+  0% {
+    transform: translate(6px, -4px) scale(1.03);
+  }
+  50% {
+    transform: translate(-5px, 5px) scale(1.07);
+  }
+  100% {
+    transform: translate(5px, 4px) scale(1.03);
+  }
+}
+
+@keyframes stars-twinkle {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spark-twinkle {
+  0% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Logo di atas aurora */
 .home-mark-wrap .home-mark {
   position: relative;
   z-index: 1;
 }
 
-.home-mark {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  color: #e2e2e0;
-  text-decoration: none;
-  font:
-    600 23px "Cormorant Garamond",
-    serif;
-  letter-spacing: 0.24em;
-  text-shadow: 0 2px 12px #000b;
-}
-
-.home-mark span {
-  color: #9a9da3;
-  font:
-    8px "DM Mono",
-    monospace;
-  letter-spacing: 0.2em;
-}
-
+/* Redupkan aurora saat sub-panel aktif */
 .novel[data-view="chapters"] .home-aurora,
 .novel[data-view="load"] .home-aurora,
 .novel[data-view="gallery"] .home-aurora,
@@ -599,6 +603,14 @@ body {
   opacity: 0.25;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .home-aurora .pita-a,
+  .home-aurora .pita-b,
+  .home-aurora .stars,
+  .home-aurora .spark {
+    animation: none;
+  }
+}
 /* ---- Content layout ---- */
 .home-content {
   position: absolute;
@@ -1484,8 +1496,7 @@ body {
     padding: 10px 12px;
   }
   .home-aurora {
-    inset: -6px;
-    filter: blur(10px) saturate(1.6);
+    inset: -24px -40px;
   }
 
   .home-content {
