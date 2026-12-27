@@ -328,6 +328,8 @@ const homePanels = {
 };
 
 function setHomeView(view) {
+  novel.dataset.view = view;
+
   Object.entries(homePanels).forEach(([name, panel]) => {
     panel.hidden = name !== view;
   });
@@ -518,3 +520,13 @@ addEmbers();
 applyAtmosphereSetting();
 applyTheme(saveData.theme || "obsidian");
 render();
+
+const homeBack = byId("home-back");
+if (homeBack) {
+  homeBack.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setHomeView("home");
+  });
+}
+
+setHomeView("home");

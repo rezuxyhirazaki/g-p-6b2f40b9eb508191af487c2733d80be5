@@ -1925,3 +1925,113 @@ body {
     max-height: 40vh;
   }
 }
+/* ============================================================
+   FIX: tagline tidak kepotong + tombol Kembali
+   ============================================================ */
+
+/* Naikkan blok judul+tagline supaya tidak ketimpa nav */
+.home-copy {
+  bottom: calc(6vh + 340px);
+}
+
+.home-tagline {
+  overflow: visible;
+  margin-bottom: 8px;
+}
+
+/* Nav sedikit lebih rendah dan dibatasi tingginya */
+.home-nav {
+  bottom: 6vh;
+  gap: 6px;
+  max-height: 46vh;
+}
+
+/* Tombol Kembali — tersembunyi default, muncul saat di sub-halaman */
+.home-back {
+  position: absolute;
+  left: 6.7vw;
+  bottom: 6vh;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--t-frame, #c8923a);
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    var(--t-bg3, #2b2013) 0%,
+    var(--t-bg1, #0b0906) 100%
+  );
+  color: var(--t-text, #f6e7c8);
+  font: 600 11px var(--t-font, "Cinzel", Georgia, serif);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1, #0b0906),
+    0 4px 12px rgba(0, 0, 0, 0.7);
+  transition:
+    transform 0.18s ease,
+    filter 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.home-back:hover,
+.home-back:focus-visible {
+  transform: translateX(-3px);
+  filter: brightness(1.15);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1, #0b0906),
+    0 0 16px var(--t-glow, rgba(255, 150, 40, 0.55)),
+    0 5px 14px rgba(0, 0, 0, 0.8);
+  outline: none;
+}
+
+/* Muncul hanya saat sub-panel aktif */
+.novel[data-view="chapters"] .home-back,
+.novel[data-view="load"] .home-back,
+.novel[data-view="gallery"] .home-back,
+.novel[data-view="settings"] .home-back,
+.novel[data-view="credits"] .home-back {
+  display: inline-flex;
+}
+
+/* Saat sub-panel aktif, sembunyikan nav utama & copy supaya rapi */
+.novel[data-view="chapters"] .home-nav,
+.novel[data-view="load"] .home-nav,
+.novel[data-view="gallery"] .home-nav,
+.novel[data-view="settings"] .home-nav,
+.novel[data-view="credits"] .home-nav,
+.novel[data-view="chapters"] .home-copy,
+.novel[data-view="load"] .home-copy,
+.novel[data-view="gallery"] .home-copy,
+.novel[data-view="settings"] .home-copy,
+.novel[data-view="credits"] .home-copy {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .home-copy {
+    bottom: calc(6vh + 310px);
+  }
+  .home-tagline {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .home-nav {
+    bottom: 5.5vh;
+    max-height: 42vh;
+  }
+  .home-back {
+    left: 25px;
+    bottom: 5.5vh;
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+}
