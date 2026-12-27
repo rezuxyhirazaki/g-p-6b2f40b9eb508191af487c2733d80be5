@@ -89,6 +89,25 @@ let sceneIndex = 0;
 let lineIndex = 0;
 const byId = (id) => document.getElementById(id);
 const novel = byId("novel");
+const saveKey = "the-price-for-a-savior-save-v1";
+let saveData = { completedChapters: [], atmosphere: true, hasPlayed: false, sceneIndex: 0, lineIndex: 0 };
+try {
+  const stored = JSON.parse(localStorage.getItem(saveKey) || "null");
+  if (stored && Array.isArray(stored.completedChapters)) {
+    saveData = { ...saveData, ...stored };
+    saveData.hasPlayed = Boolean(stored.hasPlayed || stored.completedChapters.includes("prolog-1"));
+  }
+} catch {
+  // Keep the default progress if browser storage is unavailable.
+}
+
+function saveGame() {
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(saveData));
+  } catch {
+    // The current session remains playable without persistent browser storage.
+  }
+}
 
 function addEmbers() {
   const container = byId("embers");
@@ -113,11 +132,13 @@ function render() {
   novel.classList.toggle("ending", isEnding);
   byId("ending-text").classList.toggle("active", isEnding);
 
-  const sceneImage = scene.imagesByLine
-    ? scene.imagesByLine[lineIndex]
-    : scene.image;
+  const inHome = novel.classList.contains("home");
+  const sceneImage = scene.imagesByLine ? scene.imagesByLine[lineIndex] : scene.image;
 
-  if (sceneImage) {
+  if (inHome) {
+    byId("scene-art").style.backgroundImage = 'url("malam-pengambilan.png")';
+    byId("scene-art").style.backgroundColor = "#22232b";
+  } else if (sceneImage) {
     byId("scene-art").style.backgroundImage = `url("${sceneImage}")`;
     byId("scene-art").style.backgroundColor = "#22232b";
   } else if (sceneIndex === 0) {
@@ -152,9 +173,13 @@ function advanceLine() {
     sceneIndex++;
     lineIndex = 0;
   } else {
-    sceneIndex = 0;
-    lineIndex = 0;
+    returnToHome();
+    return;
   }
+  saveData.hasPlayed = true;
+  saveData.sceneIndex = sceneIndex;
+  saveData.lineIndex = lineIndex;
+  saveGame();
   render();
 }
 
@@ -191,13 +216,132 @@ function next() {
   }, 620);
 }
 
-novel.addEventListener("click", next);
+const homeScreen = byId("home-screen");
+const homePanels = {
+  home: byId("home-copy"),
+  chapters: byId("chapters-copy"),
+  load: byId("load-copy"),
+  gallery: byId("gallery-copy"),
+  settings: byId("settings-copy"),
+  credits: byId("credits-copy"),
+};
+
+function setHomeView(view) {
+  Object.entries(homePanels).forEach(([name, panel]) => {
+    panel.hidden = name !== view;
+  });
+  document.querySelectorAll(".home-nav-item").forEach((button) => {
+    button.classList.toggle("active", button.dataset.homeAction === view);
+  });
+}
+
+function updateChapterStatus() {
+  const completed = saveData.completedChapters.includes("prolog-1");
+  byId("prolog-status").textContent = completed ? "SELESAI · PUTAR ULANG" : "BELUM DIMULAI";
+  const continueButton = byId("continue-button");
+  continueButton.disabled = !saveData.hasPlayed;
+  continueButton.setAttribute("aria-label", saveData.hasPlayed ? "Lanjutkan dari autosave" : "Lanjutkan belum tersedia");
+  byId("load-prolog-button").disabled = !saveData.hasPlayed;
+  if (saveData.hasPlayed) {
+    const savedScene = scenes[Math.min(saveData.sceneIndex || 0, scenes.length - 1)];
+    byId("autosave-name").textContent = `${savedScene.title} · baris ${(saveData.lineIndex || 0) + 1}`;
+    byId("autosave-status").textContent = completed ? "PROLOG SELESAI" : "AUTOSAVE";
+  } else {
+    byId("autosave-name").textContent = "Belum ada progres tersimpan";
+    byId("autosave-status").textContent = "—";
+  }
+}
+
+function applyAtmosphereSetting() {
+  novel.classList.toggle("no-atmosphere", !saveData.atmosphere);
+  byId("atmosphere-toggle").checked = saveData.atmosphere;
+}
+
+function startProlog(event, resume = false) {
+  event?.stopPropagation();
+  if (!novel.classList.contains("home")) return;
+  sceneIndex = resume ? Math.min(saveData.sceneIndex || 0, scenes.length - 1) : 0;
+  lineIndex = resume ? Math.min(saveData.lineIndex || 0, scenes[sceneIndex].lines.length - 1) : 0;
+  saveData.hasPlayed = true;
+  saveData.sceneIndex = sceneIndex;
+  saveData.lineIndex = lineIndex;
+  saveGame();
+  updateChapterStatus();
+  homeScreen.classList.add("leaving");
+  const loading = byId("loading-screen");
+  const track = loading.querySelector(".loading-track span");
+  loading.hidden = false;
+  loading.classList.add("active");
+  track.style.animation = "none";
+  void track.offsetWidth;
+  track.style.animation = "";
+
+  window.setTimeout(() => {
+    loading.classList.remove("active");
+    loading.hidden = true;
+    homeScreen.hidden = true;
+    homeScreen.classList.remove("leaving");
+    novel.classList.remove("home");
+    render();
+    const openingFade = document.querySelector(".opening-fade");
+    openingFade.classList.remove("reveal");
+    void openingFade.offsetWidth;
+    openingFade.classList.add("reveal");
+  }, 2400);
+}
+
+function returnToHome() {
+  if (!saveData.completedChapters.includes("prolog-1")) {
+    saveData.completedChapters.push("prolog-1");
+    saveGame();
+  }
+  updateChapterStatus();
+  const fade = byId("transition-fade");
+  fade.classList.add("active");
+  window.setTimeout(() => {
+    novel.classList.add("home");
+    homeScreen.hidden = false;
+    homeScreen.classList.remove("leaving");
+    setHomeView("home");
+    render();
+    fade.classList.remove("active");
+  }, 620);
+}
+
+byId("chapter-prolog-button").addEventListener("click", startProlog);
+byId("load-prolog-button").addEventListener("click", (event) => startProlog(event, true));
+byId("home-mark").addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  setHomeView("home");
+});
+document.querySelectorAll(".home-nav-item").forEach((item) => {
+  item.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const action = item.dataset.homeAction;
+    if (action === "new") startProlog(event);
+    else if (action === "continue") startProlog(event, true);
+    else setHomeView(action);
+  });
+});
+byId("atmosphere-toggle").addEventListener("change", (event) => {
+  saveData.atmosphere = event.currentTarget.checked;
+  saveGame();
+  applyAtmosphereSetting();
+});
+
+novel.addEventListener("click", () => {
+  if (!novel.classList.contains("home")) next();
+});
 document.addEventListener("keydown", (event) => {
+  if (novel.classList.contains("home")) return;
   if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") {
     event.preventDefault();
     next();
   }
 });
 
+updateChapterStatus();
 addEmbers();
+applyAtmosphereSetting();
 render();
