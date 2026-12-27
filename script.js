@@ -186,14 +186,14 @@ try {
     );
   }
 } catch {
-  // Keep the default progress if browser storage is unavailable.
+  // default
 }
 
 function saveGame() {
   try {
     localStorage.setItem(saveKey, JSON.stringify(saveData));
   } catch {
-    // The current session remains playable without persistent browser storage.
+    // ignore
   }
 }
 
@@ -317,7 +317,6 @@ function next() {
 }
 
 const homeScreen = byId("home-screen");
-
 const homePanels = {
   home: byId("home-copy"),
   chapters: byId("chapters-copy"),
@@ -358,10 +357,8 @@ function updateChapterStatus() {
   if (saveData.hasPlayed) {
     const savedScene =
       scenes[Math.min(saveData.sceneIndex || 0, scenes.length - 1)];
-
     byId("autosave-name").textContent =
       `${savedScene.title} · baris ${(saveData.lineIndex || 0) + 1}`;
-
     byId("autosave-status").textContent = completed
       ? "PROLOG SELESAI"
       : "AUTOSAVE";
@@ -383,7 +380,6 @@ function startProlog(event, resume = false) {
   sceneIndex = resume
     ? Math.min(saveData.sceneIndex || 0, scenes.length - 1)
     : 0;
-
   lineIndex = resume
     ? Math.min(saveData.lineIndex || 0, scenes[sceneIndex].lines.length - 1)
     : 0;
@@ -445,7 +441,6 @@ function returnToHome() {
 }
 
 byId("chapter-prolog-button").addEventListener("click", startProlog);
-
 byId("load-prolog-button").addEventListener("click", (event) =>
   startProlog(event, true),
 );
@@ -515,12 +510,6 @@ document.querySelectorAll(".theme-swatch").forEach((btn) => {
   });
 });
 
-updateChapterStatus();
-addEmbers();
-applyAtmosphereSetting();
-applyTheme(saveData.theme || "obsidian");
-render();
-
 const homeBack = byId("home-back");
 if (homeBack) {
   homeBack.addEventListener("click", (event) => {
@@ -529,4 +518,9 @@ if (homeBack) {
   });
 }
 
+updateChapterStatus();
+addEmbers();
+applyAtmosphereSetting();
+applyTheme(saveData.theme || "obsidian");
 setHomeView("home");
+render();
