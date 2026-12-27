@@ -1411,72 +1411,75 @@ body {
 }
 
 /* ============================================================
-   TEMA TOMBOL — Obsidian / Crimson / Frost / Jade
+   TEMA TOMBOL — panel berukir (Obsidian / Crimson / Frost / Jade)
    ============================================================ */
 
 #novel,
 #novel[data-theme="obsidian"] {
-  --btn-bg-1: #14100c;
-  --btn-bg-2: #241c12;
-  --btn-bg-hover: #3a2a14;
-  --btn-border: #a5762e;
-  --btn-border-soft: rgba(197, 145, 58, 0.55);
-  --btn-text: #f3e4c4;
-  --btn-text-dim: #b9a27a;
-  --btn-glow: rgba(255, 168, 60, 0.75);
-  --btn-accent: #ffb347;
-  --btn-shadow: rgba(0, 0, 0, 0.75);
-  --btn-radius: 4px;
-  --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-bg1: #0d0b08;
+  --t-bg2: #1c160e;
+  --t-bg3: #2a2013;
+  --t-frame: #c8923a;
+  --t-frame-dim: #7a5a22;
+  --t-gem: #ff9a2e;
+  --t-gem2: #ffe08a;
+  --t-text: #f6e7c8;
+  --t-text-dim: #b39a6f;
+  --t-glow: rgba(255, 150, 40, 0.55);
+  --t-radius: 6px;
+  --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-gem-shape: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
 #novel[data-theme="crimson"] {
-  --btn-bg-1: #1c0505;
-  --btn-bg-2: #3d0b0b;
-  --btn-bg-hover: #5a1010;
-  --btn-border: #c9a04a;
-  --btn-border-soft: rgba(201, 160, 74, 0.5);
-  --btn-text: #ffe9d6;
-  --btn-text-dim: #d9a98a;
-  --btn-glow: rgba(255, 60, 40, 0.8);
-  --btn-accent: #ff4b2e;
-  --btn-shadow: rgba(20, 0, 0, 0.8);
-  --btn-radius: 6px;
-  --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-bg1: #210607;
+  --t-bg2: #48100f;
+  --t-bg3: #6a1716;
+  --t-frame: #d9b45c;
+  --t-frame-dim: #7d5a20;
+  --t-gem: #ff3b2a;
+  --t-gem2: #ffd0a8;
+  --t-text: #ffece0;
+  --t-text-dim: #d7a78c;
+  --t-glow: rgba(255, 60, 40, 0.55);
+  --t-radius: 8px;
+  --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-gem-shape: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
 #novel[data-theme="frost"] {
-  --btn-bg-1: #08131d;
-  --btn-bg-2: #102a3d;
-  --btn-bg-hover: #16405c;
-  --btn-border: #4fb6e0;
-  --btn-border-soft: rgba(79, 182, 224, 0.5);
-  --btn-text: #d9f3ff;
-  --btn-text-dim: #8fc4dc;
-  --btn-glow: rgba(80, 200, 255, 0.75);
-  --btn-accent: #5fd0ff;
-  --btn-shadow: rgba(0, 10, 20, 0.8);
-  --btn-radius: 8px;
-  --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-bg1: #06131e;
+  --t-bg2: #0e2f47;
+  --t-bg3: #164a6b;
+  --t-frame: #8fd4ff;
+  --t-frame-dim: #3f7ea3;
+  --t-gem: #6fe3ff;
+  --t-gem2: #e6fbff;
+  --t-text: #e2f7ff;
+  --t-text-dim: #93c2d8;
+  --t-glow: rgba(90, 210, 255, 0.6);
+  --t-radius: 10px;
+  --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-gem-shape: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
 #novel[data-theme="jade"] {
-  --btn-bg-1: #f4efe2;
-  --btn-bg-2: #e6ddc8;
-  --btn-bg-hover: #d8cdb2;
-  --btn-border: #3f8f86;
-  --btn-border-soft: rgba(63, 143, 134, 0.55);
-  --btn-text: #1f3b38;
-  --btn-text-dim: #4f6f6a;
-  --btn-glow: rgba(90, 200, 180, 0.65);
-  --btn-accent: #2f9e8f;
-  --btn-shadow: rgba(60, 40, 20, 0.35);
-  --btn-radius: 10px;
-  --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-bg1: #f3eddc;
+  --t-bg2: #e8dfc8;
+  --t-bg3: #d9cdb2;
+  --t-frame: #3e9d92;
+  --t-frame-dim: #2a6f68;
+  --t-gem: #2fb3a0;
+  --t-gem2: #f7fff8;
+  --t-text: #1f3b38;
+  --t-text-dim: #4d6f6b;
+  --t-glow: rgba(70, 200, 180, 0.5);
+  --t-radius: 14px;
+  --t-font: "Cinzel", "Trajan Pro", Georgia, serif;
+  --t-gem-shape: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
-/* --- Tombol nav utama ---
-   PENTING: tetap absolute-an di title screen, jangan ubah width/position */
+/* ---------- Tombol nav utama ---------- */
 .home-nav-item {
   position: relative;
   display: flex;
@@ -1484,127 +1487,148 @@ body {
   justify-content: space-between;
   gap: 14px;
   width: max-content;
-  min-width: 190px;
-  max-width: 300px;
-  padding: 10px 18px;
+  min-width: 215px;
+  max-width: 320px;
+  padding: 12px 22px;
   margin: 0;
-  font-family: var(--btn-font);
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
+  font-family: var(--t-font);
+  font-size: 0.82rem;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: var(--btn-text);
+  color: var(--t-text);
   cursor: pointer;
-  border: 1px solid var(--btn-border);
-  border-radius: var(--btn-radius);
-  background: linear-gradient(
-    135deg,
-    var(--btn-bg-1) 0%,
-    var(--btn-bg-2) 55%,
-    var(--btn-bg-1) 100%
-  );
+  text-align: left;
+  border: 2px solid var(--t-frame);
+  border-radius: var(--t-radius);
+  background:
+    /* kilau bara di sudut kanan bawah (khas obsidian) */
+    radial-gradient(120% 90% at 100% 100%, var(--t-glow), transparent 46%),
+    radial-gradient(
+      90% 70% at 0% 0%,
+      rgba(255, 255, 255, 0.1),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      var(--t-bg3) 0%,
+      var(--t-bg2) 42%,
+      var(--t-bg1) 100%
+    );
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 0 0 18px rgba(0, 0, 0, 0.55),
-    0 4px 14px rgba(0, 0, 0, 0.7);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame-dim),
+    inset 0 2px 10px rgba(255, 255, 255, 0.08),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.55),
+    0 5px 16px rgba(0, 0, 0, 0.75);
   transition:
     transform 0.18s ease,
     box-shadow 0.25s ease,
-    background 0.25s ease,
+    filter 0.25s ease,
     color 0.2s ease;
   overflow: hidden;
-  text-align: left;
 }
 
+/* Ukiran sudut — 4 potong SVG disisipkan via mask, warnanya ikut --t-frame */
 .home-nav-item::before,
 .home-nav-item::after {
   content: "";
   position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--btn-border);
-  opacity: 0.85;
+  width: 26px;
+  height: 26px;
+  background: var(--t-frame);
+  opacity: 0.95;
+  pointer-events: none;
+  -webkit-mask: var(--corner-svg) center / contain no-repeat;
+  mask: var(--corner-svg) center / contain no-repeat;
+  --corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 2h10C6.5 4 4 6.5 2 12V2z'/%3E%3Cpath d='M2 2c5 1 9 5 10 10' fill='none' stroke='black' stroke-width='1.5'/%3E%3Ccircle cx='6' cy='6' r='1.6'/%3E%3C/svg%3E");
 }
 .home-nav-item::before {
-  top: -1px;
-  left: -1px;
-  border-right: none;
-  border-bottom: none;
+  top: 2px;
+  left: 2px;
 }
 .home-nav-item::after {
-  bottom: -1px;
-  right: -1px;
-  border-left: none;
-  border-top: none;
+  bottom: 2px;
+  right: 2px;
+  transform: scale(-1, -1);
 }
 
+/* Permata di tengah kiri (seperti referensi) */
 .home-nav-item .nav-ornament {
-  width: 26px;
-  height: 2px;
+  position: relative;
+  width: 15px;
+  height: 15px;
   flex: 0 0 auto;
-  border-radius: 2px;
+  transform: rotate(45deg);
   background: linear-gradient(
-    90deg,
-    transparent,
-    var(--btn-accent),
-    transparent
+    135deg,
+    var(--t-gem2) 0%,
+    var(--t-gem) 55%,
+    var(--t-gem) 100%
   );
-  box-shadow: 0 0 10px var(--btn-glow);
-  opacity: 0.75;
+  border: 1px solid var(--t-frame);
+  box-shadow:
+    0 0 0 2px var(--t-bg1),
+    0 0 0 3px var(--t-frame-dim),
+    0 0 12px var(--t-glow),
+    inset 0 0 4px rgba(255, 255, 255, 0.6);
+  opacity: 1;
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Kilau garis tipis (strip ornamen) */
+.home-nav-item .nav-label {
+  position: relative;
+  padding-left: 4px;
 }
 
 .home-nav-item:hover,
 .home-nav-item:focus-visible {
   color: #fff;
   transform: translateX(4px);
-  background: linear-gradient(
-    135deg,
-    var(--btn-bg-hover) 0%,
-    var(--btn-bg-2) 60%,
-    var(--btn-bg-hover) 100%
-  );
+  filter: brightness(1.1);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    inset 0 0 22px rgba(0, 0, 0, 0.4),
-    0 0 0 1px var(--btn-border-soft),
-    0 0 22px var(--btn-glow),
-    0 6px 18px rgba(0, 0, 0, 0.7);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 16px var(--t-glow),
+    0 0 0 1px var(--t-frame),
+    0 0 22px var(--t-glow),
+    0 8px 22px rgba(0, 0, 0, 0.8);
   outline: none;
 }
-
 .home-nav-item:hover .nav-ornament,
 .home-nav-item:focus-visible .nav-ornament {
-  opacity: 1;
-  transform: scaleX(1.25);
+  transform: rotate(45deg) scale(1.12);
+  box-shadow:
+    0 0 0 2px var(--t-bg1),
+    0 0 0 3px var(--t-frame),
+    0 0 20px var(--t-gem2),
+    inset 0 0 6px #fff;
 }
 
 .home-nav-item.active {
-  border-color: var(--btn-accent);
+  border-color: var(--t-gem);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 0 1px var(--btn-accent),
-    0 0 26px var(--btn-glow),
-    0 6px 20px rgba(0, 0, 0, 0.7);
-}
-
-.home-nav-item.active::before,
-.home-nav-item.active::after {
-  border-color: var(--btn-accent);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 22px var(--t-glow),
+    0 0 0 1px var(--t-gem),
+    0 0 26px var(--t-glow),
+    0 8px 22px rgba(0, 0, 0, 0.8);
 }
 
 .home-nav-item:disabled {
-  opacity: 0.38;
+  opacity: 0.4;
   cursor: not-allowed;
-  filter: grayscale(0.6);
+  filter: grayscale(0.65);
   transform: none;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
-/* --- Chapter card & load card --- */
+/* ---------- Chapter & load card ---------- */
 .chapter-card {
   position: relative;
   display: grid;
@@ -1613,93 +1637,101 @@ body {
     "number arrow"
     "name   arrow"
     "status arrow";
-  gap: 2px 16px;
+  gap: 3px 18px;
   width: 100%;
-  padding: 16px 22px;
+  padding: 18px 26px;
   margin-bottom: 12px;
   text-align: left;
   cursor: pointer;
-  color: var(--btn-text);
-  font-family: var(--btn-font);
-  border: 1px solid var(--btn-border);
-  border-radius: var(--btn-radius);
-  background: linear-gradient(
-    135deg,
-    var(--btn-bg-1) 0%,
-    var(--btn-bg-2) 55%,
-    var(--btn-bg-1) 100%
-  );
+  color: var(--t-text);
+  font-family: var(--t-font);
+  border: 2px solid var(--t-frame);
+  border-radius: var(--t-radius);
+  background:
+    radial-gradient(120% 90% at 100% 100%, var(--t-glow), transparent 46%),
+    linear-gradient(
+      180deg,
+      var(--t-bg3) 0%,
+      var(--t-bg2) 42%,
+      var(--t-bg1) 100%
+    );
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-    inset 0 0 26px rgba(0, 0, 0, 0.5),
-    0 5px 16px rgba(0, 0, 0, 0.7);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame-dim),
+    inset 0 2px 10px rgba(255, 255, 255, 0.07),
+    0 5px 16px rgba(0, 0, 0, 0.75);
   transition:
     transform 0.18s ease,
     box-shadow 0.25s ease,
-    background 0.25s ease;
+    filter 0.25s ease;
   overflow: hidden;
 }
 
-.chapter-card::before {
+.chapter-card::before,
+.chapter-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    120% 80% at 0% 0%,
-    var(--btn-glow),
-    transparent 55%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  width: 28px;
+  height: 28px;
+  background: var(--t-frame);
+  opacity: 0.95;
   pointer-events: none;
+  -webkit-mask: var(--corner-svg) center / contain no-repeat;
+  mask: var(--corner-svg) center / contain no-repeat;
+  --corner-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 2h10C6.5 4 4 6.5 2 12V2z'/%3E%3Cpath d='M2 2c5 1 9 5 10 10' fill='none' stroke='black' stroke-width='1.5'/%3E%3Ccircle cx='6' cy='6' r='1.6'/%3E%3C/svg%3E");
+}
+.chapter-card::before {
+  top: 3px;
+  left: 3px;
+}
+.chapter-card::after {
+  bottom: 3px;
+  right: 3px;
+  transform: scale(-1, -1);
 }
 
 .chapter-card:hover:not(.unavailable):not(:disabled),
 .chapter-card:focus-visible:not(.unavailable):not(:disabled) {
   transform: translateY(-2px);
-  background: linear-gradient(
-    135deg,
-    var(--btn-bg-hover) 0%,
-    var(--btn-bg-2) 60%,
-    var(--btn-bg-hover) 100%
-  );
+  filter: brightness(1.1);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 0 0 1px var(--btn-border-soft),
-    0 0 24px var(--btn-glow),
-    0 8px 22px rgba(0, 0, 0, 0.7);
+    inset 0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px var(--t-bg1),
+    inset 0 0 0 4px var(--t-frame),
+    inset 0 0 18px var(--t-glow),
+    0 0 0 1px var(--t-frame),
+    0 0 24px var(--t-glow),
+    0 8px 22px rgba(0, 0, 0, 0.8);
   outline: none;
-}
-.chapter-card:hover:not(.unavailable):not(:disabled)::before {
-  opacity: 0.22;
 }
 
 .chapter-number {
   grid-area: number;
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  color: var(--btn-accent);
-  text-shadow: 0 0 8px var(--btn-glow);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--t-gem);
+  text-shadow: 0 0 10px var(--t-glow);
 }
 .chapter-name {
   grid-area: name;
   font-size: 1.05rem;
   letter-spacing: 0.06em;
-  color: var(--btn-text);
+  color: var(--t-text);
 }
 .chapter-status {
   grid-area: status;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.18em;
-  color: var(--btn-text-dim);
+  color: var(--t-text-dim);
   text-transform: uppercase;
 }
 .chapter-arrow {
   grid-area: arrow;
   align-self: center;
   font-size: 1.2rem;
-  color: var(--btn-accent);
-  text-shadow: 0 0 10px var(--btn-glow);
+  color: var(--t-gem);
+  text-shadow: 0 0 10px var(--t-glow);
   transition: transform 0.2s ease;
 }
 .chapter-card:hover:not(.unavailable):not(:disabled) .chapter-arrow {
@@ -1714,7 +1746,7 @@ body {
   transform: none;
 }
 
-/* --- Theme picker --- */
+/* ---------- Theme picker di Settings ---------- */
 .setting-block {
   margin: 22px 0 10px;
 }
@@ -1725,21 +1757,21 @@ body {
   margin-bottom: 12px;
 }
 .setting-block-head strong {
-  color: var(--btn-text);
-  font-family: var(--btn-font);
+  color: var(--t-text);
+  font-family: var(--t-font);
   letter-spacing: 0.08em;
   font-size: 0.95rem;
 }
 .setting-block-head small {
-  color: var(--btn-text-dim);
+  color: var(--t-text-dim);
   font-size: 0.75rem;
 }
 
 .theme-picker {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 12px;
-  max-width: 560px;
+  max-width: 580px;
 }
 .theme-swatch {
   display: flex;
@@ -1751,8 +1783,8 @@ body {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
-  color: var(--btn-text);
-  font-family: var(--btn-font);
+  color: var(--t-text);
+  font-family: var(--t-font);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1763,13 +1795,13 @@ body {
 }
 .theme-swatch:hover {
   transform: translateY(-2px);
-  border-color: var(--btn-accent);
+  border-color: var(--t-gem);
 }
 .theme-swatch[aria-checked="true"] {
-  border-color: var(--btn-accent);
+  border-color: var(--t-gem);
   box-shadow:
-    0 0 0 1px var(--btn-accent),
-    0 0 18px var(--btn-glow);
+    0 0 0 1px var(--t-gem),
+    0 0 18px var(--t-glow);
 }
 .swatch-preview {
   width: 100%;
@@ -1786,33 +1818,38 @@ body {
   background: linear-gradient(
     120deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.22) 50%,
     transparent 70%
   );
-  opacity: 0.5;
+  opacity: 0.6;
 }
 .swatch-obsidian {
-  background: linear-gradient(135deg, #14100c, #3a2a14 60%, #ff7a1a);
+  background: linear-gradient(135deg, #0d0b08, #2a2013 55%, #ff9a2e);
 }
 .swatch-crimson {
-  background: linear-gradient(135deg, #1c0505, #5a1010 60%, #ff4b2e);
+  background: linear-gradient(135deg, #210607, #6a1716 55%, #ff3b2a);
 }
 .swatch-frost {
-  background: linear-gradient(135deg, #08131d, #16405c 60%, #5fd0ff);
+  background: linear-gradient(135deg, #06131e, #164a6b 55%, #6fe3ff);
 }
 .swatch-jade {
-  background: linear-gradient(135deg, #f4efe2, #d8cdb2 60%, #2f9e8f);
+  background: linear-gradient(135deg, #f3eddc, #d9cdb2 55%, #2fb3a0);
 }
 .swatch-name {
-  color: var(--btn-text);
+  color: var(--t-text);
 }
 
 @media (max-width: 700px) {
   .home-nav-item {
-    min-width: 165px;
+    min-width: 175px;
     max-width: 100%;
-    padding: 8px 14px;
+    padding: 9px 15px;
     font-size: 0.72rem;
+  }
+  .home-nav-item::before,
+  .home-nav-item::after {
+    width: 20px;
+    height: 20px;
   }
   .theme-picker {
     grid-template-columns: repeat(2, 1fr);
