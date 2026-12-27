@@ -2035,258 +2035,118 @@ body {
     font-size: 10px;
   }
 }
-
 /* ============================================================
-   AURORA DI SEKELILING TOMBOL (hijau • biru • merah)
-   Selalu aktif di semua tema
+   AURORA GARIS MELINGKARI MENU (hijau • biru • merah)
+   Tidak ikut ganti warna tema. Tidak berputar.
    ============================================================ */
 
-.home-nav-item {
-  isolation: isolate;
-  overflow: visible !important; /* penting: aurora harus keluar dari tombol */
+.home-screen {
+  overflow: hidden;
 }
 
-/* Lapisan aurora belakang */
-.home-nav-item::before {
-  content: "";
+/* Wadah aurora — diletakkan di area sekitar nav menu */
+.home-aurora {
   position: absolute;
-  inset: -14px -22px;
-  z-index: -1;
-  border-radius: 999px;
-  pointer-events: none;
-
-  /* 3 pita warna: merah, biru, hijau */
-  background: conic-gradient(
-    from 210deg,
-    #ff4b2e 0deg 70deg,
-    transparent 75deg 150deg,
-    #4da3ff 160deg 235deg,
-    transparent 240deg 300deg,
-    #38e08a 305deg 360deg
-  );
-
-  /* jadikan pita melengkung, bukan glow bulat */
-  clip-path: polygon(
-    2% 52%,
-    12% 34%,
-    28% 22%,
-    46% 18%,
-    64% 22%,
-    80% 36%,
-    96% 50%,
-    82% 66%,
-    62% 78%,
-    42% 82%,
-    24% 76%,
-    10% 64%
-  );
-  filter: blur(10px) saturate(1.4);
-  opacity: 0.85;
-  animation: aurora-spin 9s linear infinite;
-  transform-origin: center;
-}
-
-/* Lapisan aurora tipis di depan (biar seperti lilitan melintasi tombol) */
-.home-nav-item::after {
-  content: "";
-  position: absolute;
-  inset: -8px -16px;
-  z-index: -1;
-  border-radius: 999px;
-  pointer-events: none;
-  background: conic-gradient(
-    from 30deg,
-    transparent 0deg 30deg,
-    #38e08a 40deg 90deg,
-    transparent 100deg 170deg,
-    #ff4b2e 180deg 230deg,
-    transparent 240deg 300deg,
-    #4da3ff 310deg 360deg
-  );
-  clip-path: polygon(
-    0% 50%,
-    18% 28%,
-    40% 20%,
-    62% 26%,
-    84% 44%,
-    100% 54%,
-    78% 70%,
-    54% 80%,
-    30% 74%,
-    10% 62%
-  );
-  filter: blur(6px) saturate(1.6);
-  opacity: 0.55;
-  animation: aurora-spin 13s linear infinite reverse;
-}
-
-/* Biar auroranya kelihatan “hidup” pelan-pelan */
-@keyframes aurora-spin {
-  0% {
-    rotate: 0deg;
-    filter: blur(10px) saturate(1.4) brightness(1);
-  }
-  50% {
-    filter: blur(10px) saturate(1.7) brightness(1.25);
-  }
-  100% {
-    rotate: 360deg;
-    filter: blur(10px) saturate(1.4) brightness(1);
-  }
-}
-
-/* Saat hover/active, aurora lebih terang */
-.home-nav-item:hover::before,
-.home-nav-item.active::before {
-  opacity: 1;
-  filter: blur(12px) saturate(1.8) brightness(1.2);
-}
-.home-nav-item:hover::after,
-.home-nav-item.active::after {
-  opacity: 0.75;
-}
-
-/* Jangan ganggu tombol Kembali atau chapter card */
-.home-back::before,
-.home-back::after,
-.chapter-card::before,
-.chapter-card::after {
-  /* biarkan aturan tema aslinya tetap jalan */
-}
-
-/* Reduced motion: matikan animasi aurora */
-@media (prefers-reduced-motion: reduce) {
-  .home-nav-item::before,
-  .home-nav-item::after {
-    animation: none;
-  }
-}
-
-/* ============================================================
-   AURORA 3 WARNA (HIJAU • BIRU • MERAH) DI SEKELILING TOMBOL
-   Tetap ada di semua tema (obsidian/crimson/frost/jade)
-   ============================================================ */
-
-/* 1. Paksa tombol tidak memotong aurora */
-.home-nav-item {
-  position: relative;
-  overflow: visible !important;
-  isolation: isolate;
-}
-
-/* 2. Label tetap di atas aurora */
-.home-nav-item .btn-label {
-  position: relative;
+  left: 1.5vw;
+  bottom: 2vh;
+  width: min(420px, 36vw);
+  height: min(78vh, 640px);
   z-index: 2;
-}
-
-/* 3. Lapisan aurora utama — melingkar di belakang tombol */
-.home-nav-item .aurora {
-  position: absolute;
-  inset: -12px -20px;
-  z-index: -1;
   pointer-events: none;
-  border-radius: 999px;
-
-  /* 3 pita warna: merah, biru, hijau (persis sketsa) */
-  background: conic-gradient(
-    from 0deg,
-    #ff3b2a 0deg 85deg,
-    transparent 95deg 155deg,
-    #3b82ff 165deg 245deg,
-    transparent 255deg 310deg,
-    #2ee68a 320deg 360deg
-  );
-
-  /* bentuk melengkung seperti lilitan, bukan bulat */
-  clip-path: polygon(
-    2% 55%,
-    10% 36%,
-    26% 22%,
-    45% 16%,
-    64% 20%,
-    82% 34%,
-    97% 50%,
-    84% 66%,
-    63% 79%,
-    42% 83%,
-    23% 76%,
-    9% 65%
-  );
-
-  filter: blur(9px) saturate(1.5);
   opacity: 0.9;
-  animation: aurora-spin 8s linear infinite;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
 }
 
-/* 4. Lapisan aurora tipis di depan (efek lilitan silang) */
-.home-nav-item .aurora::after {
-  content: "";
-  position: absolute;
-  inset: 6px 10px;
-  border-radius: 999px;
-  background: conic-gradient(
-    from 180deg,
-    transparent 0deg 40deg,
-    #2ee68a 50deg 100deg,
-    transparent 110deg 180deg,
-    #ff3b2a 190deg 240deg,
-    transparent 250deg 310deg,
-    #3b82ff 320deg 360deg
-  );
-  clip-path: polygon(
-    0% 50%,
-    16% 30%,
-    38% 20%,
-    60% 26%,
-    82% 42%,
-    100% 52%,
-    80% 70%,
-    55% 80%,
-    30% 74%,
-    10% 62%
-  );
-  filter: blur(5px) saturate(1.8);
-  opacity: 0.65;
-  animation: aurora-spin 12s linear infinite reverse;
+.home-aurora svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-/* 5. Animasi putar + napas cahaya */
-@keyframes aurora-spin {
-  0% {
-    rotate: 0deg;
-    filter: blur(9px) saturate(1.5) brightness(1);
+.home-aurora .a {
+  filter: drop-shadow(0 0 6px currentColor);
+  vector-effect: non-scaling-stroke;
+}
+
+/* warna tetap (tidak ikut tema) */
+.home-aurora .a-green {
+  color: #2ee68a;
+  stroke: #2ee68a;
+}
+.home-aurora .a-blue {
+  color: #3b82ff;
+  stroke: #3b82ff;
+}
+.home-aurora .a-red {
+  color: #ff4b2e;
+  stroke: #ff4b2e;
+}
+
+/* goyangan sangat halus, bukan muter (opsional) */
+.home-aurora .a-green {
+  animation: aurora-drift-a 9s ease-in-out infinite alternate;
+}
+.home-aurora .a-blue {
+  animation: aurora-drift-b 11s ease-in-out infinite alternate;
+}
+.home-aurora .a-red {
+  animation: aurora-drift-c 13s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift-a {
+  from {
+    transform: translate(0, 0);
   }
-  50% {
-    filter: blur(9px) saturate(1.9) brightness(1.35);
-  }
-  100% {
-    rotate: 360deg;
-    filter: blur(9px) saturate(1.5) brightness(1);
+  to {
+    transform: translate(6px, -8px);
   }
 }
-
-/* 6. Hover / active → aurora makin nyala */
-.home-nav-item:hover .aurora,
-.home-nav-item.active .aurora {
-  opacity: 1;
-  filter: blur(11px) saturate(2) brightness(1.35);
+@keyframes aurora-drift-b {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-7px, 5px);
+  }
 }
-.home-nav-item:hover .aurora::after,
-.home-nav-item.active .aurora::after {
-  opacity: 0.85;
+@keyframes aurora-drift-c {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(5px, 7px);
+  }
 }
 
-/* 7. Disabled → aurora redup */
-.home-nav-item:disabled .aurora {
-  opacity: 0.3;
-  filter: grayscale(0.6);
+/* Pastikan tombol menu ada di atas aurora */
+.home-nav {
+  z-index: 3;
 }
 
-/* 8. Matikan animasi kalau user minta reduced motion */
+/* Saat di sub-panel (settings/load/gallery/dll), aurora tetap tapi redup */
+.novel[data-view="chapters"] .home-aurora,
+.novel[data-view="load"] .home-aurora,
+.novel[data-view="gallery"] .home-aurora,
+.novel[data-view="settings"] .home-aurora,
+.novel[data-view="credits"] .home-aurora {
+  opacity: 0.35;
+}
+
+/* Reduced motion: aurora diam */
 @media (prefers-reduced-motion: reduce) {
-  .home-nav-item .aurora,
-  .home-nav-item .aurora::after {
+  .home-aurora .a {
     animation: none;
+  }
+}
+
+/* Mobile: aurora lebih kecil */
+@media (max-width: 700px) {
+  .home-aurora {
+    left: 0;
+    bottom: 0;
+    width: 70vw;
+    height: 55vh;
+    opacity: 0.7;
   }
 }
