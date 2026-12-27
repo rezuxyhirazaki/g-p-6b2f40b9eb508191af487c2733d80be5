@@ -9,7 +9,7 @@ const scenes = [
     ['NARASI','Orang-orang menyebutnya fasilitas Project The Savior.'],
     ['NARASI','Di tempat itulah para pemimpin manusia berjanji akan menciptakan keajaiban untuk membalikkan keadaan.']
   ]},
-  { title: 'Malam pengambilan', eyebrow: 'RUMAH KELUARGA LEONHART', caption: 'DISTRIK UTARA · MALAM HARI', color: 'linear-gradient(180deg,#171b25 0%,#30303a 52%,#564148 100%)', lines: [
+  { title: 'Malam pengambilan', eyebrow: 'RUMAH KELUARGA LEONHART', caption: 'DISTRIK UTARA · MALAM HARI', color: 'linear-gradient(180deg,#171b25 0%,#30303a 52%,#564148 100%)', imagesByLine: ['malam-pengambilan.png','konfrontasi-keluarga.png','konfrontasi-keluarga.png','komandan-di-ambang-pintu.png','komandan-di-ambang-pintu.png'], lines: [
     ['NARASI','Pada suatu malam yang dingin, pintu rumah keluarga Leonhart terbuka dengan paksa.'],
     ['ARTHUR','“Kalian tidak bisa membawanya!!!”'],
     ['NARASI','Suara Arthur van Leonhart menggema di ruang tamu yang sempit. Ia berdiri tegak di depan istrinya, Clara, yang memeluk tubuh kecil putra mereka, Lucien, erat-erat.'],
@@ -37,7 +37,7 @@ const scenes = [
   { title: 'Harga seorang penyelamat', eyebrow: 'PROLOG · AKHIR', caption: 'KAPSUL KACA · KESADARAN MEMUDAR', color: 'linear-gradient(180deg,#111923 0%,#252d38 54%,#786f75 100%)', lines: [
     ['NARASI','Di dalam kapsul kaca, kesadaran Lucien mulai memudar. Ingatannya tentang wajah ayah dan ibunya, tentang suara tawa di rumah, tentang nama keluarganya sendiri—semuanya perlahan terkikis, digantikan oleh kekosongan yang tenang.'],
     ['NARASI','Hal terakhir yang tertangkap oleh telinganya sebelum kegelapan menelannya sepenuhnya adalah sebuah bisikan pelan dari balik kaca:','center'],
-    ['SUARA DI BALIK KACA','Jadilah penyelamat kami... hancurkan mereka semua.','final'],
+    ['SUARA DI BALIK KACA','"Jadilah penyelamat kami... hancurkan mereka semua."','final'],
     ['NARASI','— AKHIR PROLOG —','center']
   ]}
 ];
@@ -70,8 +70,9 @@ function render() {
   novel.classList.toggle('ending', isEnding);
   byId('ending-text').classList.toggle('active', isEnding);
 
-  if (scene.image) {
-    byId('scene-art').style.backgroundImage = `url("${scene.image}")`;
+  const sceneImage = scene.imagesByLine ? scene.imagesByLine[lineIndex] : scene.image;
+  if (sceneImage) {
+    byId('scene-art').style.backgroundImage = `url("${sceneImage}")`;
     byId('scene-art').style.backgroundColor = '#22232b';
   } else if (sceneIndex === 0) {
     byId('scene-art').style.backgroundImage = 'url("benteng-aethelgard.png")';
@@ -81,6 +82,7 @@ function render() {
   }
   const facilityZoom = sceneIndex === 1 && lineIndex === 0;
   byId('scene-art').classList.toggle('facility-zoom', facilityZoom);
+  byId('scene-art').classList.toggle('commander-zoom', sceneIndex === 2 && lineIndex === 4);
 
   if (isEnding) {
     const ending = byId('ending-text');
@@ -107,7 +109,8 @@ let transitionBusy = false;
 function next() {
   if (transitionBusy) return;
   const movingToScene = lineIndex === scenes[sceneIndex].lines.length - 1 && sceneIndex < scenes.length - 1;
-  const useFade = movingToScene && (sceneIndex === 0 || sceneIndex === 1);
+  const imageChangesToCommander = sceneIndex === 2 && lineIndex === 2;
+  const useFade = (movingToScene && (sceneIndex === 0 || sceneIndex === 1)) || imageChangesToCommander;
   if (!useFade) {
     advanceLine();
     return;

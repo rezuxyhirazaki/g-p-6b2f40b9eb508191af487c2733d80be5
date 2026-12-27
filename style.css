@@ -173,6 +173,11 @@ body {
   animation: facility-pullback 8s cubic-bezier(0.16, 0.62, 0.26, 1) forwards;
 }
 
+.scene-art.commander-zoom {
+  transform-origin: 52% 38%;
+  animation: commander-push-in 5.5s cubic-bezier(0.18, 0.62, 0.3, 1) forwards;
+}
+
 .ending-text {
   position: absolute;
   z-index: 5;
@@ -220,6 +225,15 @@ body {
   }
   to {
     transform: scale(1.025);
+  }
+}
+
+@keyframes commander-push-in {
+  from {
+    transform: scale(1.025);
+  }
+  to {
+    transform: scale(1.34);
   }
 }
 
