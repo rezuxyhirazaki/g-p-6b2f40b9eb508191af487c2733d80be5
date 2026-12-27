@@ -1413,6 +1413,7 @@ body {
 /* ============================================================
    TEMA TOMBOL — Obsidian / Crimson / Frost / Jade
    ============================================================ */
+
 #novel,
 #novel[data-theme="obsidian"] {
   --btn-bg-1: #14100c;
@@ -1424,11 +1425,9 @@ body {
   --btn-text-dim: #b9a27a;
   --btn-glow: rgba(255, 168, 60, 0.75);
   --btn-accent: #ffb347;
-  --btn-accent-2: #ff7a1a;
   --btn-shadow: rgba(0, 0, 0, 0.75);
   --btn-radius: 4px;
   --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
-  --btn-frame: 1px solid var(--btn-border);
 }
 
 #novel[data-theme="crimson"] {
@@ -1441,7 +1440,6 @@ body {
   --btn-text-dim: #d9a98a;
   --btn-glow: rgba(255, 60, 40, 0.8);
   --btn-accent: #ff4b2e;
-  --btn-accent-2: #a80f0f;
   --btn-shadow: rgba(20, 0, 0, 0.8);
   --btn-radius: 6px;
   --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
@@ -1457,7 +1455,6 @@ body {
   --btn-text-dim: #8fc4dc;
   --btn-glow: rgba(80, 200, 255, 0.75);
   --btn-accent: #5fd0ff;
-  --btn-accent-2: #1e7fb0;
   --btn-shadow: rgba(0, 10, 20, 0.8);
   --btn-radius: 8px;
   --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
@@ -1473,29 +1470,31 @@ body {
   --btn-text-dim: #4f6f6a;
   --btn-glow: rgba(90, 200, 180, 0.65);
   --btn-accent: #2f9e8f;
-  --btn-accent-2: #1d6f64;
   --btn-shadow: rgba(60, 40, 20, 0.35);
   --btn-radius: 10px;
   --btn-font: "Cinzel", "Trajan Pro", Georgia, serif;
 }
 
+/* --- Tombol nav utama ---
+   PENTING: tetap absolute-an di title screen, jangan ubah width/position */
 .home-nav-item {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  width: 100%;
+  width: max-content;
+  min-width: 190px;
   max-width: 300px;
-  padding: 12px 20px;
-  margin: 0 0 10px;
+  padding: 10px 18px;
+  margin: 0;
   font-family: var(--btn-font);
-  font-size: 0.95rem;
-  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--btn-text);
   cursor: pointer;
-  border: var(--btn-frame, 1px solid var(--btn-border));
+  border: 1px solid var(--btn-border);
   border-radius: var(--btn-radius);
   background: linear-gradient(
     135deg,
@@ -1506,7 +1505,7 @@ body {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 0 0 18px rgba(0, 0, 0, 0.55),
-    0 4px 14px var(--btn-shadow);
+    0 4px 14px rgba(0, 0, 0, 0.7);
   transition:
     transform 0.18s ease,
     box-shadow 0.25s ease,
@@ -1524,18 +1523,13 @@ body {
   height: 10px;
   border: 1px solid var(--btn-border);
   opacity: 0.85;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
 }
-
 .home-nav-item::before {
   top: -1px;
   left: -1px;
   border-right: none;
   border-bottom: none;
 }
-
 .home-nav-item::after {
   bottom: -1px;
   right: -1px;
@@ -1576,7 +1570,7 @@ body {
     inset 0 0 22px rgba(0, 0, 0, 0.4),
     0 0 0 1px var(--btn-border-soft),
     0 0 22px var(--btn-glow),
-    0 6px 18px var(--btn-shadow);
+    0 6px 18px rgba(0, 0, 0, 0.7);
   outline: none;
 }
 
@@ -1590,10 +1584,9 @@ body {
   border-color: var(--btn-accent);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    inset 0 0 24px rgba(0, 0, 0, 0.35),
     0 0 0 1px var(--btn-accent),
     0 0 26px var(--btn-glow),
-    0 6px 20px var(--btn-shadow);
+    0 6px 20px rgba(0, 0, 0, 0.7);
 }
 
 .home-nav-item.active::before,
@@ -1608,9 +1601,10 @@ body {
   transform: none;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 2px 6px var(--btn-shadow);
+    0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
+/* --- Chapter card & load card --- */
 .chapter-card {
   position: relative;
   display: grid;
@@ -1627,7 +1621,7 @@ body {
   cursor: pointer;
   color: var(--btn-text);
   font-family: var(--btn-font);
-  border: var(--btn-frame, 1px solid var(--btn-border));
+  border: 1px solid var(--btn-border);
   border-radius: var(--btn-radius);
   background: linear-gradient(
     135deg,
@@ -1638,7 +1632,7 @@ body {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.05),
     inset 0 0 26px rgba(0, 0, 0, 0.5),
-    0 5px 16px var(--btn-shadow);
+    0 5px 16px rgba(0, 0, 0, 0.7);
   transition:
     transform 0.18s ease,
     box-shadow 0.25s ease,
@@ -1673,10 +1667,9 @@ body {
     inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     0 0 0 1px var(--btn-border-soft),
     0 0 24px var(--btn-glow),
-    0 8px 22px var(--btn-shadow);
+    0 8px 22px rgba(0, 0, 0, 0.7);
   outline: none;
 }
-
 .chapter-card:hover:not(.unavailable):not(:disabled)::before {
   opacity: 0.22;
 }
@@ -1688,14 +1681,12 @@ body {
   color: var(--btn-accent);
   text-shadow: 0 0 8px var(--btn-glow);
 }
-
 .chapter-name {
   grid-area: name;
   font-size: 1.05rem;
   letter-spacing: 0.06em;
   color: var(--btn-text);
 }
-
 .chapter-status {
   grid-area: status;
   font-size: 0.66rem;
@@ -1703,7 +1694,6 @@ body {
   color: var(--btn-text-dim);
   text-transform: uppercase;
 }
-
 .chapter-arrow {
   grid-area: arrow;
   align-self: center;
@@ -1712,7 +1702,6 @@ body {
   text-shadow: 0 0 10px var(--btn-glow);
   transition: transform 0.2s ease;
 }
-
 .chapter-card:hover:not(.unavailable):not(:disabled) .chapter-arrow {
   transform: translate(3px, -3px);
 }
@@ -1725,33 +1714,25 @@ body {
   transform: none;
 }
 
-.chapter-card.unavailable .chapter-arrow {
-  color: var(--btn-text-dim);
-  text-shadow: none;
-}
-
+/* --- Theme picker --- */
 .setting-block {
   margin: 22px 0 10px;
 }
-
 .setting-block-head {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin-bottom: 12px;
 }
-
 .setting-block-head strong {
   color: var(--btn-text);
   font-family: var(--btn-font);
   letter-spacing: 0.08em;
   font-size: 0.95rem;
 }
-
 .setting-block-head small {
   color: var(--btn-text-dim);
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
 }
 
 .theme-picker {
@@ -1760,7 +1741,6 @@ body {
   gap: 12px;
   max-width: 560px;
 }
-
 .theme-swatch {
   display: flex;
   flex-direction: column;
@@ -1781,19 +1761,16 @@ body {
     box-shadow 0.2s ease,
     transform 0.15s ease;
 }
-
 .theme-swatch:hover {
   transform: translateY(-2px);
   border-color: var(--btn-accent);
 }
-
 .theme-swatch[aria-checked="true"] {
   border-color: var(--btn-accent);
   box-shadow:
     0 0 0 1px var(--btn-accent),
     0 0 18px var(--btn-glow);
 }
-
 .swatch-preview {
   width: 100%;
   height: 46px;
@@ -1802,7 +1779,6 @@ body {
   position: relative;
   overflow: hidden;
 }
-
 .swatch-preview::after {
   content: "";
   position: absolute;
@@ -1815,34 +1791,29 @@ body {
   );
   opacity: 0.5;
 }
-
 .swatch-obsidian {
   background: linear-gradient(135deg, #14100c, #3a2a14 60%, #ff7a1a);
 }
-
 .swatch-crimson {
   background: linear-gradient(135deg, #1c0505, #5a1010 60%, #ff4b2e);
 }
-
 .swatch-frost {
   background: linear-gradient(135deg, #08131d, #16405c 60%, #5fd0ff);
 }
-
 .swatch-jade {
   background: linear-gradient(135deg, #f4efe2, #d8cdb2 60%, #2f9e8f);
 }
-
 .swatch-name {
   color: var(--btn-text);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .home-nav-item {
+    min-width: 165px;
     max-width: 100%;
-    padding: 11px 16px;
-    font-size: 0.85rem;
+    padding: 8px 14px;
+    font-size: 0.72rem;
   }
-
   .theme-picker {
     grid-template-columns: repeat(2, 1fr);
   }

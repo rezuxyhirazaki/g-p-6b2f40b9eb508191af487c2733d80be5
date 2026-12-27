@@ -488,7 +488,33 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+function applyTheme(theme) {
+  const allowed = ["obsidian", "crimson", "frost", "jade"];
+  const chosen = allowed.includes(theme) ? theme : "obsidian";
+  novel.setAttribute("data-theme", chosen);
+  document.querySelectorAll(".theme-swatch").forEach((btn) => {
+    btn.setAttribute(
+      "aria-checked",
+      btn.dataset.themeChoice === chosen ? "true" : "false",
+    );
+  });
+}
+
+function setTheme(theme) {
+  saveData.theme = theme;
+  saveGame();
+  applyTheme(theme);
+}
+
+document.querySelectorAll(".theme-swatch").forEach((btn) => {
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setTheme(btn.dataset.themeChoice);
+  });
+});
+
 updateChapterStatus();
 addEmbers();
 applyAtmosphereSetting();
+applyTheme(saveData.theme || "obsidian");
 render();
