@@ -2035,3 +2035,129 @@ body {
     font-size: 10px;
   }
 }
+
+/* ============================================================
+   AURORA DI SEKELILING TOMBOL (hijau • biru • merah)
+   Selalu aktif di semua tema
+   ============================================================ */
+
+.home-nav-item {
+  isolation: isolate;
+  overflow: visible !important; /* penting: aurora harus keluar dari tombol */
+}
+
+/* Lapisan aurora belakang */
+.home-nav-item::before {
+  content: "";
+  position: absolute;
+  inset: -14px -22px;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+
+  /* 3 pita warna: merah, biru, hijau */
+  background: conic-gradient(
+    from 210deg,
+    #ff4b2e 0deg 70deg,
+    transparent 75deg 150deg,
+    #4da3ff 160deg 235deg,
+    transparent 240deg 300deg,
+    #38e08a 305deg 360deg
+  );
+
+  /* jadikan pita melengkung, bukan glow bulat */
+  clip-path: polygon(
+    2% 52%,
+    12% 34%,
+    28% 22%,
+    46% 18%,
+    64% 22%,
+    80% 36%,
+    96% 50%,
+    82% 66%,
+    62% 78%,
+    42% 82%,
+    24% 76%,
+    10% 64%
+  );
+  filter: blur(10px) saturate(1.4);
+  opacity: 0.85;
+  animation: aurora-spin 9s linear infinite;
+  transform-origin: center;
+}
+
+/* Lapisan aurora tipis di depan (biar seperti lilitan melintasi tombol) */
+.home-nav-item::after {
+  content: "";
+  position: absolute;
+  inset: -8px -16px;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  background: conic-gradient(
+    from 30deg,
+    transparent 0deg 30deg,
+    #38e08a 40deg 90deg,
+    transparent 100deg 170deg,
+    #ff4b2e 180deg 230deg,
+    transparent 240deg 300deg,
+    #4da3ff 310deg 360deg
+  );
+  clip-path: polygon(
+    0% 50%,
+    18% 28%,
+    40% 20%,
+    62% 26%,
+    84% 44%,
+    100% 54%,
+    78% 70%,
+    54% 80%,
+    30% 74%,
+    10% 62%
+  );
+  filter: blur(6px) saturate(1.6);
+  opacity: 0.55;
+  animation: aurora-spin 13s linear infinite reverse;
+}
+
+/* Biar auroranya kelihatan “hidup” pelan-pelan */
+@keyframes aurora-spin {
+  0% {
+    rotate: 0deg;
+    filter: blur(10px) saturate(1.4) brightness(1);
+  }
+  50% {
+    filter: blur(10px) saturate(1.7) brightness(1.25);
+  }
+  100% {
+    rotate: 360deg;
+    filter: blur(10px) saturate(1.4) brightness(1);
+  }
+}
+
+/* Saat hover/active, aurora lebih terang */
+.home-nav-item:hover::before,
+.home-nav-item.active::before {
+  opacity: 1;
+  filter: blur(12px) saturate(1.8) brightness(1.2);
+}
+.home-nav-item:hover::after,
+.home-nav-item.active::after {
+  opacity: 0.75;
+}
+
+/* Jangan ganggu tombol Kembali atau chapter card */
+.home-back::before,
+.home-back::after,
+.chapter-card::before,
+.chapter-card::after {
+  /* biarkan aturan tema aslinya tetap jalan */
+}
+
+/* Reduced motion: matikan animasi aurora */
+@media (prefers-reduced-motion: reduce) {
+  .home-nav-item::before,
+  .home-nav-item::after {
+    animation: none;
+  }
+}
