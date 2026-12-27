@@ -884,13 +884,14 @@ body {
 
 .home-tagline {
   max-width: 480px;
-  margin: 18px 0 0;
+  margin: 18px 0 26px;
   color: #c2c3c3;
   font:
     400 clamp(13px, 1.25vw, 16px) / 1.65 "Cormorant Garamond",
     serif;
   letter-spacing: 0.07em;
   text-shadow: 0 2px 12px #000;
+  overflow: visible;
 }
 
 .home-nav {
@@ -1888,5 +1889,39 @@ body {
   }
   .theme-picker {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   FIX: tombol tidak menutupi tagline
+   ============================================================ */
+
+.home-nav {
+  bottom: 6vh;
+  gap: 6px;
+  max-height: 44vh;
+}
+
+.home-copy {
+  bottom: calc(6vh + 330px);
+}
+
+.home-tagline {
+  overflow: visible;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+  .home-copy {
+    bottom: calc(6vh + 300px);
+  }
+  .home-tagline {
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .home-nav {
+    bottom: 5.5vh;
+    max-height: 40vh;
   }
 }
