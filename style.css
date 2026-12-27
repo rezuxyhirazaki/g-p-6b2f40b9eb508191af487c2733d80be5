@@ -442,7 +442,7 @@ body {
   opacity: 0.55;
 }
 
-/* ================= SIDEBAR: LOGO + AURORA ================= */
+/* ================= SIDEBAR / LOGO ================= */
 .home-sidebar {
   position: absolute;
   left: 6.7vw;
@@ -454,145 +454,25 @@ body {
   display: block;
 }
 
-.home-mark-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 34px 46px;
-}
-
-/* Logo: putih jelas, tanpa underline */
 .home-mark {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  color: #ffffff;
+  color: #e2e2e0;
   text-decoration: none;
-  cursor: pointer;
   font:
     600 23px "Cormorant Garamond",
     serif;
   letter-spacing: 0.24em;
-  text-shadow:
-    0 0 10px rgba(255, 255, 255, 0.55),
-    0 2px 12px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 12px #000b;
 }
 
 .home-mark span {
-  color: #f0f0f5;
+  color: #9a9da3;
   font:
     8px "DM Mono",
     monospace;
   letter-spacing: 0.2em;
-  text-shadow:
-    0 0 8px rgba(255, 255, 255, 0.4),
-    0 2px 8px #000;
-}
-
-/* Aurora: wadah SVG berputar penuh mengelilingi logo */
-.home-aurora {
-  position: absolute;
-  inset: -30px;
-  z-index: 1;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: 0.95;
-  animation: aurora-rotate-svg 18s linear infinite;
-  transform-origin: 50% 50%;
-}
-
-.home-aurora svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  display: block;
-}
-
-.home-aurora .pita-a {
-  transform-origin: 50% 50%;
-  animation: aurora-wobble-a 7s ease-in-out infinite alternate;
-}
-
-.home-aurora .pita-b {
-  transform-origin: 50% 50%;
-  animation: aurora-wobble-b 9s ease-in-out infinite alternate;
-}
-
-.home-aurora .stars {
-  animation: stars-twinkle 4s ease-in-out infinite alternate;
-}
-
-.home-aurora .spark {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spark-twinkle 3.2s ease-in-out infinite alternate;
-}
-.home-aurora .spark2 {
-  animation-delay: 0.8s;
-}
-.home-aurora .spark3 {
-  animation-delay: 1.6s;
-}
-
-@keyframes aurora-rotate-svg {
-  from {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(180deg) scale(1.06);
-  }
-  to {
-    transform: rotate(360deg) scale(1);
-  }
-}
-
-@keyframes aurora-wobble-a {
-  from {
-    transform: translate(-8px, 4px) scale(1.02) rotate(-6deg);
-  }
-  to {
-    transform: translate(8px, -6px) scale(1.08) rotate(6deg);
-  }
-}
-@keyframes aurora-wobble-b {
-  from {
-    transform: translate(8px, -4px) scale(1.03) rotate(8deg);
-  }
-  to {
-    transform: translate(-8px, 6px) scale(1.1) rotate(-8deg);
-  }
-}
-
-@keyframes stars-twinkle {
-  0% {
-    opacity: 0.55;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes spark-twinkle {
-  0% {
-    transform: scale(0.6) rotate(0deg);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(1.15) rotate(45deg);
-    opacity: 1;
-  }
-}
-
-/* Redupkan aurora saat sub-panel aktif */
-.novel[data-view="chapters"] .home-aurora,
-.novel[data-view="load"] .home-aurora,
-.novel[data-view="gallery"] .home-aurora,
-.novel[data-view="settings"] .home-aurora,
-.novel[data-view="credits"] .home-aurora {
-  opacity: 0.25;
-  animation-play-state: paused;
 }
 
 /* ================= CONTENT LAYOUT ================= */
@@ -1468,12 +1348,6 @@ body {
     left: 24px;
     top: 24px;
   }
-  .home-mark-wrap {
-    padding: 26px 34px;
-  }
-  .home-aurora {
-    inset: -22px;
-  }
   .home-mark {
     font-size: 20px;
     letter-spacing: 0.13em;
@@ -1586,12 +1460,5 @@ body {
   }
   .cutscene-letter {
     opacity: 1;
-  }
-  .home-aurora,
-  .home-aurora .pita-a,
-  .home-aurora .pita-b,
-  .home-aurora .stars,
-  .home-aurora .spark {
-    animation: none;
   }
 }
