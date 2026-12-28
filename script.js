@@ -1,4 +1,4 @@
-const scenes = [
+const baseScenes = [
   {
     title: "Abu di atas Aethelgard",
     eyebrow: "TAHUN TERAKHIR PERANG",
@@ -28,10 +28,15 @@ const scenes = [
     color: "linear-gradient(180deg,#171b25 0%,#30303a 52%,#564148 100%)",
     imagesByLine: [
       "malam-pengambilan.png",
-      "konfrontasi-keluarga.png",
-      "konfrontasi-keluarga.png",
+      "arthur-melindungi-lucien.png",
+      "arthur-melindungi-lucien.png",
       "komandan-di-ambang-pintu.png",
       "komandan-di-ambang-pintu.png",
+      "clara-memeluk-lucien.png",
+      "clara-memeluk-lucien.png",
+      "clara-melindungi-lucien.png",
+      "komandan-di-ambang-pintu.png",
+      "clara-melindungi-lucien.png",
     ],
     lines: [
       ["NARASI", "Pada suatu malam yang dingin, pintu rumah keluarga Leonhart terbuka dengan paksa."],
@@ -43,8 +48,15 @@ const scenes = [
       ["NARASI", "Air mata Clara jatuh di bahu Lucien yang bergetar ketakutan."],
       ["CLARA", "“Kalian bukan sedang menyelamatkan manusia, kalian sedang menghancurkan kami!”"],
       ["NARASI", "Komandan itu tidak berdebat lebih lama. Ia memberi isyarat singkat kepada para prajuritnya. Keheningan yang mencekam segera menyelimuti rumah itu dalam sekejap."],
-      ["NARASI", "Kedua orang tua Lucien tumbang di lantai kayu, dihukum sebagai pemberontak hanya karena menolak melepaskan anak mereka."],
+      ["NARASI", "Para tentara mulai menarik Lucien menjauh dari Clara. Beberapa prajurit menahan Clara, sementara yang lain mengepung Arthur."],
     ],
+  },
+  {
+    title: "Pilihan Arthur",
+    eyebrow: "RUMAH KELUARGA LEONHART",
+    caption: "SATU KEPUTUSAN · DUA NASIB",
+    color: "linear-gradient(180deg,#171b25 0%,#30303a 52%,#564148 100%)",
+    lines: [["PILIHAN", "Apa yang akan Arthur lakukan?", "choice"]],
   },
   {
     title: "Dibawa ke dalam gelap",
@@ -52,7 +64,7 @@ const scenes = [
     caption: "AETHELGARD · LORONG DALAM",
     color: "linear-gradient(180deg,#171a21 0%,#26262d 45%,#494047 100%)",
     lines: [
-      ["NARASI", "Lucien kecil bahkan tidak sempat bersuara. Dua pasang tangan berlapis sarung tangan besi segera menariknya keluar, memisahkan dirinya dari kehangatan rumah untuk selama-lamanya."],
+      ["NARASI", "Lucien kecil bahkan tidak sempat bersuara. Para tentara membawanya keluar, menjauh dari rumah dan kedua orang tuanya."],
       ["NARASI", "Di sepanjang lorong kota yang gelap, ia mendengar gema tangisan anak-anak lain yang juga dibawa menuju bangunan itu."],
     ],
   },
@@ -79,22 +91,70 @@ const scenes = [
     lines: [
       ["NARASI", "Di dalam kapsul kaca, kesadaran Lucien mulai memudar. Ingatannya tentang wajah ayah dan ibunya, tentang suara tawa di rumah, tentang nama keluarganya sendiri—semuanya perlahan terkikis, digantikan oleh kekosongan yang tenang."],
       ["NARASI", "Hal terakhir yang tertangkap oleh telinganya sebelum kegelapan menelannya sepenuhnya adalah sebuah bisikan pelan dari balik kaca:", "center"],
-      ["SUARA DI BALIK KACA", "Jadilah penyelamat kami... hancurkan mereka semua.", "final"],
+      ["SUARA DI BALIK KACA", "“Jadilah penyelamat kami... hancurkan mereka semua.”", "final"],
       ["NARASI", "— AKHIR PROLOG —", "center"],
     ],
   },
 ];
 
+const branchScenes = {
+  help: {
+    title: "Arthur Melindungi Clara",
+    eyebrow: "PILIHAN ARTHUR · MENOLONG CLARA",
+    caption: "SEBUAH KELUARGA TERPISAH",
+    imagesByLine: [
+      "arthur-melindungi-lucien.png",
+      "clara-memeluk-lucien.png",
+      "clara-melindungi-lucien.png",
+    ],
+    lines: [
+      ["NARASI", "Arthur menerjang ke arah Clara, berusaha menariknya dari cengkeraman para prajurit. Pukulan menghantamnya sebelum ia sempat mendekat."],
+      ["NARASI", "Arthur terus mencoba bangkit, tetapi para tentara memukulinya hingga akhirnya ia jatuh pingsan di lantai."],
+      ["NARASI", "Clara masih ditahan, namun ia dan Arthur dibiarkan hidup. Arthur terbaring pingsan; sang komandan memberi perintah agar Lucien dibawa ke fasilitas."],
+    ],
+  },
+  attack: {
+    title: "Perlawanan Arthur",
+    eyebrow: "PILIHAN ARTHUR · MELAWAN PARA TENTARA",
+    caption: "DEKRIT DARURAT · HUKUMAN MATI",
+    imagesByLine: [
+      "arthur-melindungi-lucien.png",
+      "komandan-di-ambang-pintu.png",
+      "clara-melindungi-lucien.png",
+    ],
+    lines: [
+      ["NARASI", "Arthur menerjang para prajurit. Dalam kekacauan itu, ia menumbangkan dua orang dan merebut senjata mereka."],
+      ["NARASI", "Saat Arthur berlari menuju Clara untuk melindunginya, sang komandan mengangkat tangan memberi aba-aba."],
+      ["KOMANDAN", "“Tembak! Mereka pengkhianat. Hukum mati!”"],
+      ["NARASI", "Suara tembakan memecah ruangan. Arthur dan Clara tumbang, dihukum mati atas perlawanan mereka. Sang komandan memerintahkan pasukannya membawa Lucien ke fasilitas."],
+    ],
+  },
+};
+
+let scenes = [...baseScenes];
+function rebuildTimeline(choice) {
+  scenes = [...baseScenes];
+  if (choice && branchScenes[choice]) scenes.splice(4, 0, branchScenes[choice]);
+}
+
 let sceneIndex = 0;
 let lineIndex = 0;
 const byId = (id) => document.getElementById(id);
 const novel = byId("novel");
-const saveKey = "the-price-for-a-savior-save-v1";
-let saveData = { completedChapters: [], atmosphere: true, hasPlayed: false, sceneIndex: 0, lineIndex: 0 };
+const saveKey = "the-price-for-a-savior-save-v2";
+const previousSaveKey = "the-price-for-a-savior-save-v1";
+let saveData = { completedChapters: [], atmosphere: true, hasPlayed: false, sceneIndex: 0, lineIndex: 0, timelineVersion: 2 };
 try {
-  const stored = JSON.parse(localStorage.getItem(saveKey) || "null");
+  const stored = JSON.parse(localStorage.getItem(saveKey) || localStorage.getItem(previousSaveKey) || "null");
   if (stored && Array.isArray(stored.completedChapters)) {
-    saveData = { ...saveData, ...stored };
+    if (stored.timelineVersion === 2) saveData = { ...saveData, ...stored };
+    else {
+      saveData.completedChapters = stored.completedChapters;
+      saveData.atmosphere = stored.atmosphere ?? true;
+      saveData.hasPlayed = Boolean(stored.hasPlayed || stored.completedChapters.includes("prolog-1"));
+      saveData.sceneIndex = 0;
+      saveData.lineIndex = 0;
+    }
     saveData.hasPlayed = Boolean(stored.hasPlayed || stored.completedChapters.includes("prolog-1"));
   }
 } catch {
@@ -103,11 +163,13 @@ try {
 
 function saveGame() {
   try {
+    saveData.timelineVersion = 2;
     localStorage.setItem(saveKey, JSON.stringify(saveData));
   } catch {
     // The current session remains playable without persistent browser storage.
   }
 }
+rebuildTimeline(saveData.branchChoice);
 
 function addEmbers() {
   const container = byId("embers");
@@ -126,9 +188,13 @@ function render() {
   const scene = scenes[sceneIndex];
   const [speaker, text, mode] = scene.lines[lineIndex];
   const isEnding = mode === "final";
+  const isChoice = mode === "choice";
   byId("speaker").textContent = speaker === "NARASI" ? "NARATOR" : speaker;
   byId("dialogue-text").textContent = text;
   byId("dialogue").classList.toggle("centered", mode === "center");
+  novel.classList.toggle("choosing", isChoice);
+  byId("choice-panel").hidden = !isChoice;
+  if (isChoice) byId("choice-prompt").textContent = text;
   novel.classList.toggle("ending", isEnding);
   byId("ending-text").classList.toggle("active", isEnding);
 
@@ -149,9 +215,7 @@ function render() {
   }
 
   const facilityZoom = sceneIndex === 1 && lineIndex === 0;
-  const commanderZoom = sceneIndex === 2 && lineIndex === 4;
   byId("scene-art").classList.toggle("facility-zoom", facilityZoom);
-  byId("scene-art").classList.toggle("commander-zoom", commanderZoom);
 
   if (isEnding) {
     const ending = byId("ending-text");
@@ -186,6 +250,7 @@ function advanceLine() {
 let transitionBusy = false;
 function next() {
   if (transitionBusy) return;
+  if (scenes[sceneIndex].lines[lineIndex][2] === "choice") return;
 
   const movingToScene =
     lineIndex === scenes[sceneIndex].lines.length - 1 &&
@@ -260,6 +325,8 @@ function applyAtmosphereSetting() {
 function startProlog(event, resume = false) {
   event?.stopPropagation();
   if (!novel.classList.contains("home")) return;
+  if (!resume) saveData.branchChoice = null;
+  rebuildTimeline(resume ? saveData.branchChoice : null);
   sceneIndex = resume ? Math.min(saveData.sceneIndex || 0, scenes.length - 1) : 0;
   lineIndex = resume ? Math.min(saveData.lineIndex || 0, scenes[sceneIndex].lines.length - 1) : 0;
   saveData.hasPlayed = true;
@@ -290,6 +357,21 @@ function startProlog(event, resume = false) {
   }, 2400);
 }
 
+function chooseArthurAction(choice, event) {
+  event.stopPropagation();
+  if (scenes[sceneIndex].lines[lineIndex][2] !== "choice") return;
+  saveData.branchChoice = choice;
+  rebuildTimeline(choice);
+  sceneIndex = 4;
+  lineIndex = 0;
+  saveData.hasPlayed = true;
+  saveData.sceneIndex = sceneIndex;
+  saveData.lineIndex = lineIndex;
+  saveGame();
+  render();
+  updateChapterStatus();
+}
+
 function returnToHome() {
   if (!saveData.completedChapters.includes("prolog-1")) {
     saveData.completedChapters.push("prolog-1");
@@ -310,6 +392,8 @@ function returnToHome() {
 
 byId("chapter-prolog-button").addEventListener("click", startProlog);
 byId("load-prolog-button").addEventListener("click", (event) => startProlog(event, true));
+byId("choose-help").addEventListener("click", (event) => chooseArthurAction("help", event));
+byId("choose-attack").addEventListener("click", (event) => chooseArthurAction("attack", event));
 byId("home-mark").addEventListener("click", (event) => {
   event.preventDefault();
   event.stopPropagation();
@@ -335,6 +419,7 @@ novel.addEventListener("click", () => {
 });
 document.addEventListener("keydown", (event) => {
   if (novel.classList.contains("home")) return;
+  if (scenes[sceneIndex].lines[lineIndex][2] === "choice") return;
   if (event.key === "ArrowRight" || event.key === " " || event.key === "Enter") {
     event.preventDefault();
     next();
