@@ -4,7 +4,7 @@
   let master;
   let noiseBuffer;
   let ambience = null;
-  const masterVolume = 0.34;
+  let masterVolume = 0.65;
 
   function unlock() {
     if (!AudioContextClass) return null;
@@ -60,20 +60,20 @@
   }
 
   function playUi() {
-    playTone(760, 480, 0.075, "sine", 0.055);
+    playTone(760, 480, 0.075, "sine", 0.09);
   }
 
   function playChoice() {
-    playTone(510, 360, 0.12, "triangle", 0.08);
+    playTone(510, 360, 0.12, "triangle", 0.12);
   }
 
   function playTransition() {
-    playNoise(0.62, 0.07, 1050, 90);
+    playNoise(0.62, 0.11, 1050, 90);
   }
 
   function playDoor() {
-    playNoise(0.42, 0.19, 720, 38);
-    playTone(118, 43, 0.48, "triangle", 0.16);
+    playNoise(0.42, 0.25, 720, 38);
+    playTone(118, 43, 0.48, "triangle", 0.21);
   }
 
   function stopAmbience() {
@@ -126,5 +126,11 @@
     ambience = { kind, source, gain, oscillators: [drone] };
   }
 
-  window.AshenSound = { unlock, playUi, playChoice, playTransition, playDoor, setAmbience };
+  function setVolume(value) {
+    masterVolume = Math.max(0, Math.min(1, Number(value) || 0));
+    if (!context || !master) return;
+    master.gain.setTargetAtTime(masterVolume, context.currentTime, 0.045);
+  }
+
+  window.AshenSound = { unlock, playUi, playChoice, playTransition, playDoor, setAmbience, setVolume };
 })();

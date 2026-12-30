@@ -2,7 +2,7 @@ const { baseScenes, branchScenes, chapter1Scenes, chapter1Routes } = window.Ashe
 const { loadSaveData, persistSaveData } = window.AshenSaveData;
 const { preloadGameImages } = window.AshenAssetLoader;
 const { start: startMusic, setEnabled: setMusicEnabled, setVolume: setMusicVolume } = window.AshenMusic;
-const { unlock: unlockSounds, playUi, playChoice, playTransition, playDoor, setAmbience } = window.AshenSound;
+const { unlock: unlockSounds, playUi, playChoice, playTransition, playDoor, setAmbience, setVolume: setSfxVolume } = window.AshenSound;
 
 let scenes = [...baseScenes];
 let activeChapter = "prolog-1";
@@ -275,6 +275,10 @@ function applyAtmosphereSetting() {
   byId("music-volume").value = musicVolume;
   byId("music-volume-value").textContent = `${musicVolume}%`;
   setMusicVolume(musicVolume / 100);
+  const sfxVolume = Math.max(0, Math.min(100, Number(saveData.sfxVolume ?? 65)));
+  byId("sfx-volume").value = sfxVolume;
+  byId("sfx-volume-value").textContent = `${sfxVolume}%`;
+  setSfxVolume(sfxVolume / 100);
 }
 
 function startChapter(chapter, event, resume = false, newGame = false, startSceneKey = null) {
@@ -286,8 +290,9 @@ function startChapter(chapter, event, resume = false, newGame = false, startScen
     const atmosphere = saveData.atmosphere;
     const musicEnabled = saveData.musicEnabled !== false;
     const musicVolume = Number(saveData.musicVolume ?? 28);
+    const sfxVolume = Number(saveData.sfxVolume ?? 65);
     saveData = {
-      completedChapters: [], atmosphere, musicEnabled, musicVolume, hasPlayed: false,
+      completedChapters: [], atmosphere, musicEnabled, musicVolume, sfxVolume, hasPlayed: false,
       currentChapter: "prolog-1", sceneIndex: 0, lineIndex: 0,
       branchChoice: null, chapter1Choice: null, chapter1BondChoice: null,
       syncRate: 0, bondLevels: { akihiro: 0, reina: 0, luna: 0 }, humanityArchive: 0,
@@ -453,6 +458,12 @@ byId("music-volume").addEventListener("input", (event) => {
   saveData.musicVolume = Number(event.currentTarget.value);
   byId("music-volume-value").textContent = `${saveData.musicVolume}%`;
   setMusicVolume(saveData.musicVolume / 100);
+  saveGame();
+});
+byId("sfx-volume").addEventListener("input", (event) => {
+  saveData.sfxVolume = Number(event.currentTarget.value);
+  byId("sfx-volume-value").textContent = `${saveData.sfxVolume}%`;
+  setSfxVolume(saveData.sfxVolume / 100);
   saveGame();
 });
 
