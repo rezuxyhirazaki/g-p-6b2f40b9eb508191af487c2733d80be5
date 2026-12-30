@@ -1,4 +1,5 @@
-export const baseScenes = [
+(() => {
+const baseScenes = [
   {
     title: "Abu di atas Aethelgard",
     eyebrow: "TAHUN TERAKHIR PERANG",
@@ -110,7 +111,7 @@ export const baseScenes = [
   },
 ];
 
-export const branchScenes = {
+const branchScenes = {
   help: {
     title: "Arthur Melindungi Clara",
     eyebrow: "PILIHAN ARTHUR · MENOLONG CLARA",
@@ -144,7 +145,7 @@ export const branchScenes = {
   },
 };
 
-export const chapter1Scenes = [
+const chapter1Scenes = [
   {
     title: "Akademi Perdamaian",
     eyebrow: "DUA ABAD SETELAH KEJATUHAN MANUSIA",
@@ -175,7 +176,7 @@ export const chapter1Scenes = [
   },
 ];
 
-export const chapter1Routes = {
+const chapter1Routes = {
   accept: {
     title: "Sebuah Tim Baru",
     eyebrow: "LUCIEN MENERIMA TAWARAN",
@@ -201,4 +202,7 @@ export const chapter1Routes = {
     ],
   },
 };
+
+window.AshenSceneData = { baseScenes, branchScenes, chapter1Scenes, chapter1Routes };
+})();
 

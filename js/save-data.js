@@ -1,3 +1,4 @@
+(() => {
 const SAVE_KEY = "the-price-for-a-savior-save-v3";
 const PREVIOUS_SAVE_KEYS = ["the-price-for-a-savior-save-v2", "the-price-for-a-savior-save-v1"];
 
@@ -12,7 +13,7 @@ function defaultSaveData() {
   };
 }
 
-export function loadSaveData() {
+function loadSaveData() {
   const saveData = defaultSaveData();
   try {
     const stored = JSON.parse(localStorage.getItem(SAVE_KEY) || PREVIOUS_SAVE_KEYS.map((key) => localStorage.getItem(key)).find(Boolean) || "null");
@@ -32,7 +33,7 @@ export function loadSaveData() {
   return saveData;
 }
 
-export function persistSaveData(saveData) {
+function persistSaveData(saveData) {
   try {
     saveData.timelineVersion = 3;
     localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
@@ -40,3 +41,6 @@ export function persistSaveData(saveData) {
     // The current session remains playable without persistent browser storage.
   }
 }
+
+window.AshenSaveData = { loadSaveData, persistSaveData };
+})();

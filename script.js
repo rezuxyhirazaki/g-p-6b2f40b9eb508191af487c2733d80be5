@@ -1,6 +1,6 @@
-import { baseScenes, branchScenes, chapter1Scenes, chapter1Routes } from "./js/scenes.js";
-import { loadSaveData, persistSaveData } from "./js/save-data.js";
-import { preloadGameImages } from "./js/asset-loader.js";
+const { baseScenes, branchScenes, chapter1Scenes, chapter1Routes } = window.AshenSceneData;
+const { loadSaveData, persistSaveData } = window.AshenSaveData;
+const { preloadGameImages } = window.AshenAssetLoader;
 
 let scenes = [...baseScenes];
 let activeChapter = "prolog-1";
@@ -423,8 +423,12 @@ render();
 const loadingTrack = byId("loading-screen").querySelector(".loading-track span");
 loadingTrack.style.animation = "none";
 loadingTrack.style.transform = "scaleX(0)";
-preloadGameImages([baseScenes, Object.values(branchScenes), chapter1Scenes, Object.values(chapter1Routes)], (loaded, total) => {
-  byId("loading-count").textContent = `${loaded}/${total}`;
+preloadGameImages([baseScenes, Object.values(branchScenes), chapter1Scenes, Object.values(chapter1Routes)], (loaded, total, imageName, succeeded) => {
+  const percent = Math.round((loaded / Math.max(total, 1)) * 100);
+  byId("loading-percent").textContent = `${percent}%`;
+  byId("loading-detail").textContent = imageName
+    ? `${loaded} dari ${total} ilustrasi siap · ${succeeded ? "siap" : "gagal dimuat"}: ${imageName}`
+    : `Menyiapkan ${total} ilustrasi`;
   loadingTrack.style.transform = `scaleX(${loaded / Math.max(total, 1)})`;
 }).then(() => window.setTimeout(() => {
   byId("loading-screen").classList.remove("active");

@@ -6,7 +6,10 @@
   <meta name="theme-color" content="#000000">
   <title>ASHEN_PROTOCOL — Visual Novel</title>
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="script.js"></script>
+  <script defer src="js/scenes.js"></script>
+  <script defer src="js/save-data.js"></script>
+  <script defer src="js/asset-loader.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
   <main class="novel home" id="novel" aria-label="Visual novel: ASHEN_PROTOCOL">
@@ -98,7 +101,8 @@
     <section class="loading-screen active" id="loading-screen" aria-live="polite" aria-label="Memuat ilustrasi" >
       <div class="loading-mark">ASHEN_PROTOCOL</div>
       <div class="loading-title">VISUAL NOVEL</div>
-      <div class="loading-label" id="loading-label">MENYIAPKAN ILUSTRASI <span id="loading-count">0/0</span><span class="loading-dots">...</span></div>
+      <div class="loading-label" id="loading-label">MEMUAT ILUSTRASI <strong id="loading-percent">0%</strong><span class="loading-dots">...</span></div>
+      <div class="loading-detail" id="loading-detail">0 dari 7 ilustrasi siap</div>
       <div class="loading-track"><span></span></div>
     </section>
     <section class="quit-screen" id="quit-screen" hidden aria-live="polite">
