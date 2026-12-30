@@ -479,3 +479,21 @@ body {
   .home-tagline{margin-top:18px}
   .home-nav{gap:7px}
 }
+
+/* Fine tune the title/menu composition and panel transitions. */
+.home-copy{bottom:calc(7.5vh + 288px)}
+.home-copy h1{margin-bottom:18px}
+.home-tagline{margin-top:0}
+.home-nav{bottom:5.5vh}
+.gallery-copy{animation:home-rise .8s ease both;transform-origin:center left}
+.gallery-copy[hidden]{display:none!important}
+.choice-panel h2[hidden],.choice-kicker[hidden]{display:none!important}
+.story-choice{text-align:center}
+@media(max-width:700px){
+  .home-copy{bottom:calc(7vh + 273px)}
+  .home-copy h1{margin-bottom:15px}
+  .home-nav{bottom:5.5vh}
+}
+.home-copy h1{margin-bottom:32px}
+.home-nav{bottom:5vh}
+@media(max-width:700px){.home-copy h1{margin-bottom:26px}.home-nav{bottom:5vh}}

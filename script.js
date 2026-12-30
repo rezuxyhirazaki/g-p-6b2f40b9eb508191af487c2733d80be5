@@ -51,8 +51,11 @@ function render() {
   novel.classList.toggle("choosing", isChoice);
   byId("choice-panel").hidden = !isChoice;
   if (isChoice) {
+    const isArthurChoice = activeChapter === "prolog-1";
+    byId("choice-prompt").hidden = isArthurChoice;
+    byId("choice-kicker").hidden = isArthurChoice;
     byId("choice-prompt").textContent = text;
-    byId("choice-kicker").textContent = activeChapter === "prolog-1" ? "PILIHAN ARTHUR" : "PILIHAN LUCIEN";
+    byId("choice-kicker").textContent = isArthurChoice ? "PILIHAN ARTHUR" : "PILIHAN LUCIEN";
     byId("choice-option-a").textContent = activeChapter === "prolog-1" ? "Menolong Clara" : "Menerima ajakan mereka";
     byId("choice-option-b").textContent = activeChapter === "prolog-1" ? "Menghajar para tentara" : "Menjaga jarak untuk saat ini";
   }
