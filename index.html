@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Luciens — Visual Novel</title>
+  <title>ASHEN_PROTOCOL — Visual Novel</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="novel home" id="novel" aria-label="Visual novel: Luciens">
+  <main class="novel home" id="novel" aria-label="Visual novel: ASHEN_PROTOCOL">
     <div class="scene-art" id="scene-art" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="fog" aria-hidden="true"></div>
@@ -18,50 +18,55 @@
     <div class="transition-fade" id="transition-fade" aria-hidden="true"></div>
     <section class="home-screen" id="home-screen" aria-label="Menu utama">
       <aside class="home-sidebar">
-        <a class="home-mark" id="home-mark" href="#home" aria-label="Luciens">LUCIENS<span>VISUAL NOVEL</span></a>
+        <a class="home-mark" id="home-mark" href="#home" aria-label="ASHEN_PROTOCOL">ASHEN_PROTOCOL<span>VISUAL NOVEL</span></a>
       </aside>
       <div class="home-content">
         <div class="home-copy" id="home-copy">
-          <h1>LUCIENS</h1>
+          <h1>ASHEN_PROTOCOL</h1>
           <p class="home-tagline">Di antara abu dan doa, seorang anak menjadi harga bagi keselamatan.</p>
         </div>
         <nav class="home-nav" aria-label="Menu utama">
           <button class="home-nav-item active" type="button" data-home-action="new">Mulai</button>
           <button class="home-nav-item" id="continue-button" type="button" data-home-action="continue">Lanjutkan</button>
-          <button class="home-nav-item" type="button" data-home-action="load">Muat</button>
           <button class="home-nav-item" type="button" data-home-action="gallery">Galeri</button>
           <button class="home-nav-item" type="button" data-home-action="settings">Pengaturan</button>
+          <button class="home-nav-item" type="button" data-home-action="memory">Memory</button>
           <button class="home-nav-item" type="button" data-home-action="credits">Lainnya</button>
+          <button class="home-nav-item" id="quit-button" type="button" data-home-action="quit">Keluar</button>
         </nav>
         <div class="chapters-copy" id="chapters-copy" hidden>
-          <p class="home-kicker"><span></span> PILIH BAGIAN CERITA</p>
-          <h2 class="screen-title">MENU</h2>
-          <div class="chapter-list">
-            <button class="chapter-card" id="chapter-prolog-button" type="button">
-              <span class="chapter-number">PROLOG 01</span>
-              <span class="chapter-name">The Price for a Savior</span>
-              <span class="chapter-status" id="prolog-status">BELUM DIMULAI</span>
-              <span class="chapter-arrow">↗</span>
-            </button>
-            <div class="chapter-card unavailable" aria-disabled="true">
-              <span class="chapter-number">BAB 01</span>
-              <span class="chapter-name">Belum tersedia</span>
-              <span class="chapter-status">NASKAH DALAM PENGEMBANGAN</span>
-              <span class="chapter-arrow">—</span>
+          <div id="memory-chapters">
+            <p class="home-kicker"><span></span> JEJAK CERITA YANG TERSIMPAN</p>
+            <h2 class="screen-title">MEMORY</h2>
+            <div class="chapter-list">
+              <button class="chapter-card memory-chapter" id="chapter-prolog-button" type="button">
+                <span class="chapter-number">PROLOG 01</span>
+                <span class="chapter-name">The Price for a Savior</span>
+                <span class="chapter-status" id="prolog-status">BELUM DIMULAI</span>
+                <span class="chapter-arrow">›</span>
+                <span class="mastery-label">MASTERY <strong id="prolog-mastery">0%</strong></span>
+                <span class="mastery-track"><i id="prolog-mastery-bar"></i></span>
+              </button>
+              <button class="chapter-card memory-chapter" id="chapter1-button" type="button">
+                <span class="chapter-number">BAB 01</span>
+                <span class="chapter-name">Iblis Terlemah di Akademi Perdamaian</span>
+                <span class="chapter-status" id="chapter1-status">TERKUNCI</span>
+                <span class="chapter-arrow">›</span>
+                <span class="mastery-label">MASTERY <strong id="chapter1-mastery">0%</strong></span>
+                <span class="mastery-track"><i id="chapter1-mastery-bar"></i></span>
+              </button>
             </div>
+            <p class="menu-note">Selesaikan prolog untuk membuka Bab 1. Pilih bab untuk melihat daftar adegannya.</p>
           </div>
-          <p class="menu-note">Bab yang telah selesai dapat dipilih kembali dari daftar ini.</p>
-        </div>
-        <div class="load-copy" id="load-copy" hidden>
-          <p class="home-kicker"><span></span> DATA TERSIMPAN</p>
-          <h2 class="screen-title">MUAT</h2>
-          <button class="chapter-card load-card" id="load-prolog-button" type="button">
-            <span class="chapter-number">AUTOSAVE · PROLOG 01</span>
-            <span class="chapter-name" id="autosave-name">Belum ada progres tersimpan</span>
-            <span class="chapter-status" id="autosave-status">—</span>
-            <span class="chapter-arrow">↗</span>
-          </button>
-          <p class="menu-note">Progres terakhir tersimpan otomatis di browser ini.</p>
+          <div class="memory-scenes" id="memory-scenes" hidden>
+            <button class="memory-back" id="memory-back" type="button">← SEMUA BAB</button>
+            <p class="home-kicker"><span></span> ARSIP ADEGAN</p>
+            <h2 class="screen-title" id="memory-scene-title">MEMORY</h2>
+            <div class="memory-overview"><span>MASTERY BAB</span><strong id="memory-scene-mastery">0%</strong></div>
+            <div class="mastery-track memory-total-track"><i id="memory-scene-mastery-bar"></i></div>
+            <p class="menu-note">Adegan bertanda titik belum ditemukan. Pilih adegan terbuka untuk memutarnya kembali.</p>
+            <div class="scene-list" id="scene-list"></div>
+          </div>
         </div>
         <div class="gallery-copy" id="gallery-copy" hidden>
           <p class="home-kicker"><span></span> ILUSTRASI CERITA</p>
@@ -84,17 +89,21 @@
         </div>
         <div class="credits-copy" id="credits-copy" hidden>
           <p class="home-kicker"><span></span> TENTANG PROYEK</p>
-          <h2>LUCIENS</h2>
+          <h2>ASHEN_PROTOCOL</h2>
           <p class="home-description">Visual novel fantasi gelap. Cerita dan karakter dikembangkan bersama oleh tim proyek.</p>
         </div>
         <div class="home-index">AETHELGARD <span>·</span> TAHUN TERAKHIR PERANG</div>
       </div>
     </section>
-    <section class="loading-screen" id="loading-screen" aria-live="polite" aria-label="Memuat prolog">
-      <div class="loading-mark">TPS</div>
-      <div class="loading-title">LUCIENS</div>
-      <div class="loading-label">MEMUAT PROLOG<span class="loading-dots">...</span></div>
+    <section class="loading-screen active" id="loading-screen" aria-live="polite" aria-label="Memuat ilustrasi" >
+      <div class="loading-mark">ASHEN_PROTOCOL</div>
+      <div class="loading-title">VISUAL NOVEL</div>
+      <div class="loading-label" id="loading-label">MENYIAPKAN ILUSTRASI <span id="loading-count">0/0</span><span class="loading-dots">...</span></div>
       <div class="loading-track"><span></span></div>
+    </section>
+    <section class="quit-screen" id="quit-screen" hidden aria-live="polite">
+      <h1>ASHEN_PROTOCOL</h1>
+      <p>Permainan siap ditutup. Kamu dapat menutup tab ini.</p>
     </section>
     <section class="dialogue" id="dialogue" aria-live="polite" aria-atomic="true">
       <div class="speaker" id="speaker">NARATOR</div>
@@ -102,11 +111,11 @@
       <div class="continue-hint" id="continue-hint">KLIK DI MANA SAJA UNTUK MELANJUTKAN <span>⌄</span></div>
     </section>
     <section class="choice-panel" id="choice-panel" aria-labelledby="choice-prompt" hidden>
-      <p class="choice-kicker">PILIHAN ARTHUR</p>
+      <p class="choice-kicker" id="choice-kicker">PILIHAN</p>
       <h2 id="choice-prompt">Apa yang akan Arthur lakukan?</h2>
       <div class="choice-list">
-        <button class="story-choice" id="choose-help" type="button">Menolong Clara</button>
-        <button class="story-choice" id="choose-attack" type="button">Menghajar para tentara</button>
+        <button class="story-choice" id="choice-option-a" type="button">Menolong Clara</button>
+        <button class="story-choice" id="choice-option-b" type="button">Menghajar para tentara</button>
       </div>
     </section>
     <div class="ending-text" id="ending-text" aria-live="polite"></div>
