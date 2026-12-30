@@ -1,7 +1,8 @@
 const { baseScenes, branchScenes, chapter1Scenes, chapter1Routes } = window.AshenSceneData;
 const { loadSaveData, persistSaveData } = window.AshenSaveData;
 const { preloadGameImages } = window.AshenAssetLoader;
-const { start: startMusic, setEnabled: setMusicEnabled } = window.AshenMusic;
+const { start: startMusic, setEnabled: setMusicEnabled, setVolume: setMusicVolume } = window.AshenMusic;
+const { unlock: unlockSounds, playUi, playChoice, playTransition, playDoor, setAmbience } = window.AshenSound;
 
 let scenes = [...baseScenes];
 let activeChapter = "prolog-1";
@@ -22,6 +23,7 @@ function rebuildTimeline(chapter = "prolog-1", prologChoice = null, chapter1Choi
 
 let sceneIndex = 0;
 let lineIndex = 0;
+let lastAudioScene = "";
 const byId = (id) => document.getElementById(id);
 const novel = byId("novel");
 let saveData = loadSaveData();
@@ -65,6 +67,18 @@ function render() {
 
   const inHome = novel.classList.contains("home");
   const sceneImage = scene.imagesByLine ? scene.imagesByLine[lineIndex] : scene.image;
+  const audioSceneToken = inHome ? "home" : `${activeChapter}:${sceneIndex}`;
+  if (audioSceneToken !== lastAudioScene) {
+    lastAudioScene = audioSceneToken;
+    if (!inHome) {
+      const sceneTitle = scene.title;
+      if (activeChapter === "chapter-1-preview" || sceneTitle === "Dua Ratus Tahun Kemudian") setAmbience("calm");
+      else if (["Abu di atas Aethelgard", "Dibawa ke dalam gelap"].includes(sceneTitle)) setAmbience("war");
+      else if (["Proyek The Savior", "Subjek terakhir", "Harga seorang penyelamat"].includes(sceneTitle)) setAmbience("facility");
+      else setAmbience("house");
+      if (activeChapter === "prolog-1" && sceneTitle === "Malam pengambilan") playDoor();
+    }
+  }
 
   if (!inHome) {
     saveData.unlockedScenes ||= { "prolog-1": [], "chapter-1-preview": [] };
@@ -147,6 +161,7 @@ function next() {
   }
 
   transitionBusy = true;
+  playTransition();
   const fade = byId("transition-fade");
   fade.classList.add("active");
   window.setTimeout(() => {
@@ -211,7 +226,7 @@ function renderMemoryScenes(chapter) {
     button.disabled = !isUnlocked;
     button.setAttribute("aria-label", isUnlocked ? `Buka adegan ${scene.title}` : "Adegan belum dibuka");
     button.innerHTML = `<span class="scene-entry-number">${String(index + 1).padStart(2, "0")}</span><span class="scene-entry-name">${isUnlocked ? scene.title : "......"}</span><span class="scene-entry-state">${isUnlocked ? "TERBUKA" : "TERKUNCI"}</span>`;
-    if (isUnlocked) button.addEventListener("click", (event) => startChapter(chapter, event, false, false, key));
+    if (isUnlocked) button.addEventListener("click", (event) => { playUi(); startChapter(chapter, event, false, false, key); });
     list.append(button);
   });
   byId("memory-chapters").hidden = true;
@@ -256,6 +271,10 @@ function applyAtmosphereSetting() {
   byId("atmosphere-toggle").checked = saveData.atmosphere;
   byId("music-toggle").checked = saveData.musicEnabled !== false;
   setMusicEnabled(saveData.musicEnabled !== false);
+  const musicVolume = Math.max(0, Math.min(100, Number(saveData.musicVolume ?? 28)));
+  byId("music-volume").value = musicVolume;
+  byId("music-volume-value").textContent = `${musicVolume}%`;
+  setMusicVolume(musicVolume / 100);
 }
 
 function startChapter(chapter, event, resume = false, newGame = false, startSceneKey = null) {
@@ -266,8 +285,9 @@ function startChapter(chapter, event, resume = false, newGame = false, startScen
   if (newGame) {
     const atmosphere = saveData.atmosphere;
     const musicEnabled = saveData.musicEnabled !== false;
+    const musicVolume = Number(saveData.musicVolume ?? 28);
     saveData = {
-      completedChapters: [], atmosphere, musicEnabled, hasPlayed: false,
+      completedChapters: [], atmosphere, musicEnabled, musicVolume, hasPlayed: false,
       currentChapter: "prolog-1", sceneIndex: 0, lineIndex: 0,
       branchChoice: null, chapter1Choice: null, chapter1BondChoice: null,
       syncRate: 0, bondLevels: { akihiro: 0, reina: 0, luna: 0 }, humanityArchive: 0,
@@ -275,6 +295,8 @@ function startChapter(chapter, event, resume = false, newGame = false, startScen
       timelineVersion: 3,
     };
   }
+  unlockSounds();
+  playTransition();
   activeChapter = resume ? (saveData.currentChapter || "prolog-1") : chapter;
   if (startSceneKey && !resume) {
     const selectedScene = sceneCatalog(activeChapter).find((scene) => sceneKey(activeChapter, scene) === startSceneKey);
@@ -372,33 +394,41 @@ function returnToHome() {
     homeScreen.classList.remove("leaving");
     setHomeView("home");
     render();
+    setAmbience("menu");
     fade.classList.remove("active");
   }, 620);
 }
 
 byId("chapter-prolog-button").addEventListener("click", (event) => {
   event.stopPropagation();
+  playUi();
   renderMemoryScenes("prolog-1");
 });
 byId("chapter1-button").addEventListener("click", (event) => {
   event.stopPropagation();
+  playUi();
   renderMemoryScenes("chapter-1-preview");
 });
 byId("memory-back").addEventListener("click", (event) => {
   event.stopPropagation();
+  playUi();
   byId("memory-scenes").hidden = true;
   byId("memory-chapters").hidden = false;
 });
-byId("choice-option-a").addEventListener("click", (event) => selectStoryChoice(activeChapter === "prolog-1" ? "help" : "accept", event));
-byId("choice-option-b").addEventListener("click", (event) => selectStoryChoice(activeChapter === "prolog-1" ? "attack" : "distance", event));
+byId("choice-option-a").addEventListener("click", (event) => { playChoice(); selectStoryChoice(activeChapter === "prolog-1" ? "help" : "accept", event); });
+byId("choice-option-b").addEventListener("click", (event) => { playChoice(); selectStoryChoice(activeChapter === "prolog-1" ? "attack" : "distance", event); });
 byId("home-mark").addEventListener("click", (event) => {
   event.preventDefault();
   event.stopPropagation();
+  playUi();
   setHomeView("home");
 });
 document.querySelectorAll(".home-nav-item").forEach((item) => {
   item.addEventListener("click", (event) => {
     event.stopPropagation();
+    unlockSounds();
+    playUi();
+    setAmbience("menu");
     startMusic();
     const action = item.dataset.homeAction;
     if (action === "new") startChapter("prolog-1", event, false, true);
@@ -408,14 +438,22 @@ document.querySelectorAll(".home-nav-item").forEach((item) => {
   });
 });
 byId("atmosphere-toggle").addEventListener("change", (event) => {
+  playUi();
   saveData.atmosphere = event.currentTarget.checked;
   saveGame();
   applyAtmosphereSetting();
 });
 byId("music-toggle").addEventListener("change", (event) => {
+  playUi();
   saveData.musicEnabled = event.currentTarget.checked;
   saveGame();
   setMusicEnabled(saveData.musicEnabled, saveData.musicEnabled);
+});
+byId("music-volume").addEventListener("input", (event) => {
+  saveData.musicVolume = Number(event.currentTarget.value);
+  byId("music-volume-value").textContent = `${saveData.musicVolume}%`;
+  setMusicVolume(saveData.musicVolume / 100);
+  saveGame();
 });
 
 novel.addEventListener("click", () => {

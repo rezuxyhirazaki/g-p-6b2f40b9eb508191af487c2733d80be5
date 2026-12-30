@@ -497,3 +497,9 @@ body {
 .home-copy h1{margin-bottom:32px}
 .home-nav{bottom:5vh}
 @media(max-width:700px){.home-copy h1{margin-bottom:26px}.home-nav{bottom:5vh}}
+
+.volume-row{align-items:center}
+.volume-control{display:flex;align-items:center;gap:14px;flex:0 1 260px}
+.volume-control input[type="range"]{position:static;opacity:1;flex:1;width:120px;height:3px;margin:0;accent-color:#b8c2c8;cursor:pointer}
+.volume-control strong{min-width:34px;color:#d7dcde;font:9px 'DM Mono',monospace;text-align:right}
+@media(max-width:700px){.volume-control{flex-basis:130px;gap:8px}.volume-control input[type="range"]{width:78px}}

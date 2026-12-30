@@ -3,7 +3,7 @@
   const sourcePath = first.querySelector("source").src;
   const second = new Audio(sourcePath);
   const players = [first, second];
-  const targetVolume = 0.28;
+  let targetVolume = 0.28;
   const playbackRate = 0.92;
   const crossfadeSeconds = 4;
   players.forEach((player) => {
@@ -89,5 +89,10 @@
     else if (startIfEnabled) start();
   }
 
-  window.AshenMusic = { start, setEnabled };
+  function setVolume(value) {
+    targetVolume = Math.max(0, Math.min(1, Number(value) || 0));
+    if (!fading) active.volume = targetVolume;
+  }
+
+  window.AshenMusic = { start, setEnabled, setVolume };
 })();

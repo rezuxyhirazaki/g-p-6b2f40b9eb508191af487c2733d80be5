@@ -4,7 +4,7 @@ const PREVIOUS_SAVE_KEYS = ["the-price-for-a-savior-save-v2", "the-price-for-a-s
 
 function defaultSaveData() {
   return {
-    completedChapters: [], atmosphere: true, musicEnabled: true, hasPlayed: false,
+    completedChapters: [], atmosphere: true, musicEnabled: true, musicVolume: 28, hasPlayed: false,
     currentChapter: "prolog-1", sceneIndex: 0, lineIndex: 0,
     branchChoice: null, chapter1Choice: null, chapter1BondChoice: null,
     syncRate: 0, bondLevels: { akihiro: 0, reina: 0, luna: 0 }, humanityArchive: 0,
