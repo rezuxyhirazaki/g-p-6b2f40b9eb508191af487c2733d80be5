@@ -1,6 +1,7 @@
 const { baseScenes, branchScenes, chapter1Scenes, chapter1Routes } = window.AshenSceneData;
 const { loadSaveData, persistSaveData } = window.AshenSaveData;
 const { preloadGameImages } = window.AshenAssetLoader;
+const { start: startMusic, setEnabled: setMusicEnabled } = window.AshenMusic;
 
 let scenes = [...baseScenes];
 let activeChapter = "prolog-1";
@@ -253,16 +254,20 @@ function updateChapterStatus() {
 function applyAtmosphereSetting() {
   novel.classList.toggle("no-atmosphere", !saveData.atmosphere);
   byId("atmosphere-toggle").checked = saveData.atmosphere;
+  byId("music-toggle").checked = saveData.musicEnabled !== false;
+  setMusicEnabled(saveData.musicEnabled !== false);
 }
 
 function startChapter(chapter, event, resume = false, newGame = false, startSceneKey = null) {
   event?.stopPropagation();
   if (!novel.classList.contains("home")) return;
+  startMusic();
   if (chapter === "chapter-1-preview" && !saveData.completedChapters.includes("prolog-1")) return;
   if (newGame) {
     const atmosphere = saveData.atmosphere;
+    const musicEnabled = saveData.musicEnabled !== false;
     saveData = {
-      completedChapters: [], atmosphere, hasPlayed: false,
+      completedChapters: [], atmosphere, musicEnabled, hasPlayed: false,
       currentChapter: "prolog-1", sceneIndex: 0, lineIndex: 0,
       branchChoice: null, chapter1Choice: null, chapter1BondChoice: null,
       syncRate: 0, bondLevels: { akihiro: 0, reina: 0, luna: 0 }, humanityArchive: 0,
@@ -394,6 +399,7 @@ byId("home-mark").addEventListener("click", (event) => {
 document.querySelectorAll(".home-nav-item").forEach((item) => {
   item.addEventListener("click", (event) => {
     event.stopPropagation();
+    startMusic();
     const action = item.dataset.homeAction;
     if (action === "new") startChapter("prolog-1", event, false, true);
     else if (action === "continue") startChapter(saveData.currentChapter || "prolog-1", event, true);
@@ -406,9 +412,17 @@ byId("atmosphere-toggle").addEventListener("change", (event) => {
   saveGame();
   applyAtmosphereSetting();
 });
+byId("music-toggle").addEventListener("change", (event) => {
+  saveData.musicEnabled = event.currentTarget.checked;
+  saveGame();
+  setMusicEnabled(saveData.musicEnabled, saveData.musicEnabled);
+});
 
 novel.addEventListener("click", () => {
-  if (!novel.classList.contains("home")) next();
+  if (!novel.classList.contains("home")) {
+    startMusic();
+    next();
+  }
 });
 document.addEventListener("keydown", (event) => {
   if (novel.classList.contains("home")) return;

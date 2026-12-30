@@ -9,6 +9,7 @@
   <script defer src="js/scenes.js"></script>
   <script defer src="js/save-data.js"></script>
   <script defer src="js/asset-loader.js"></script>
+  <script defer src="js/music-player.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -88,6 +89,7 @@
           <p class="home-kicker"><span></span> PENGATURAN</p>
           <h2 class="screen-title">PENGATURAN</h2>
           <label class="setting-row"><span><strong>Efek atmosfer</strong><small>Kabut dan bara pada adegan</small></span><input id="atmosphere-toggle" type="checkbox" checked><i aria-hidden="true"></i></label>
+          <label class="setting-row"><span><strong>Musik latar</strong><small>Piano prolog · loop otomatis</small></span><input id="music-toggle" type="checkbox" checked><i aria-hidden="true"></i></label>
           <p class="menu-note">Pengaturan disimpan di browser ini.</p>
         </div>
         <div class="credits-copy" id="credits-copy" hidden>
@@ -105,6 +107,9 @@
       <div class="loading-detail" id="loading-detail">0 dari 7 ilustrasi siap</div>
       <div class="loading-track"><span></span></div>
     </section>
+    <audio id="background-music" preload="auto">
+      <source src="assets/music/prolog-piano.mp4" type="audio/mp4">
+    </audio>
     <section class="quit-screen" id="quit-screen" hidden aria-live="polite">
       <h1>ASHEN PROTOCOL</h1>
       <p>Permainan siap ditutup. Kamu dapat menutup tab ini.</p>
